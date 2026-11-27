@@ -109,14 +109,15 @@
 | Open Library(Internet Archive, 미국)·국립중앙도서관 — 도서 정보 | 차곡 | 사진에서 읽은 책 바코드 번호(ISBN) 또는 제목으로 보이는 글자(사진 자체는 보내지 않음) |
 | Apple 지도 — 지도와 주변 장소 | 알롱 | 현재 위치 좌표('항상 허용'이면 앱을 닫은 동안에도) |
 | Apple 날씨(WeatherKit) — 탐험·홈·전투 화면의 날씨 | 알롱 | 약 1km 단위로 반올림한 위치 |
-| 운영자 서버(Cloudflare) — 점수·일정·순위, 노선·열차·말풍선·순위, 게임 저장·순위 | 응원석·한배·알롱 | 접속 정보 | <!-- 전체만 -->
+| 운영자 서버(Cloudflare) — 점수·일정·순위, 노선·열차·말풍선·순위·광고판 그림, 게임 저장·순위 | 응원석·한배·알롱 | 접속 정보 | <!-- 전체만 -->
 | 운영자 서버(Cloudflare) — 점수·일정·순위 | 응원석·한배 | 접속 정보 | <!-- 앱만 cheerseat -->
-| 운영자 서버(Cloudflare) — 노선·열차·말풍선·순위 | 응원석·한배 | 접속 정보 | <!-- 앱만 sameboat -->
+| 운영자 서버(Cloudflare) — 노선·열차·말풍선·순위·광고판 그림 | 한배 | 접속 정보 | <!-- 앱만 sameboat -->
 | 운영자 서버(Cloudflare) — 게임 저장·순위 | 알롱 | 접속 정보 | <!-- 앱만 allong -->
 | Apple 푸시 알림 서비스(APNs) — 잠금 화면·위젯 점수 | 응원석 | 1절의 토큰 |
 | Apple App Attest — 앱 변조 확인 | 차곡·응원석·알롱·한배 | 앱 확인 값 |
 | Google Play Integrity(Google) — 앱 확인 | 한배(Android) | 앱 확인 값과 기기 판정 정보 |
 | Google ML Kit — 말풍선 번역·언어 확인 | 한배(Android) | 기기 정보·앱 버전·설치별 무작위 식별값·고른 언어(번역 문장은 보내지 않음), 번역 모델을 받을 때의 접속 정보 |
+| YouTube(Google) — 광고판 영상, 누를 때만 | 한배 | 재생할 때 YouTube가 받는 접속 정보·기기 정보 |
 
 ### 4. 기기 권한
 
@@ -313,14 +314,15 @@ When an app makes a request to the external services below, connection details s
 | Open Library (Internet Archive, United States) and the National Library of Korea — book details | Chagok | A book barcode number (ISBN) or text that looks like a title, read from a photo (the photo itself is never sent) |
 | Apple Maps — map and nearby places | Allong | Current location coordinates (also while the app is closed if you choose Always Allow) |
 | Apple Weather (WeatherKit) — weather on the Explore, Home and battle screens | Allong | Location rounded to about 1 km |
-| Operator's server (Cloudflare) — scores, schedules and standings; lines, trains, bubbles and rankings; game saves and rankings | CheerSeat, SameBoat, Allong | Connection details | <!-- 전체만 -->
+| Operator's server (Cloudflare) — scores, schedules and standings; lines, trains, bubbles, rankings and billboard images; game saves and rankings | CheerSeat, SameBoat, Allong | Connection details | <!-- 전체만 -->
 | Operator's server (Cloudflare) — scores, schedules and standings | CheerSeat, SameBoat | Connection details | <!-- 앱만 cheerseat -->
-| Operator's server (Cloudflare) — lines, trains, bubbles and rankings | CheerSeat, SameBoat | Connection details | <!-- 앱만 sameboat -->
+| Operator's server (Cloudflare) — lines, trains, bubbles, rankings and billboard images | SameBoat | Connection details | <!-- 앱만 sameboat -->
 | Operator's server (Cloudflare) — game saves and rankings | Allong | Connection details | <!-- 앱만 allong -->
 | Apple Push Notification service (APNs) — Lock Screen and widget scores | CheerSeat | The tokens in section 1 |
 | Apple App Attest — app integrity check | Chagok, CheerSeat, Allong, SameBoat | Integrity check data |
 | Google Play Integrity (Google) — app integrity check | SameBoat (Android) | Integrity check data and device verdict |
 | Google ML Kit — bubble translation and language detection | SameBoat (Android) | Device information, app version, a random identifier for each installation and the languages you chose (the sentences being translated are never sent), plus connection details when a translation model is downloaded |
+| YouTube (Google) — billboard videos, only when you tap | SameBoat | Connection and device information YouTube receives during playback |
 
 ### 4. Device permissions
 
