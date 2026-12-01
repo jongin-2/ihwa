@@ -247,7 +247,9 @@ export function AppDialogHost(props: Look) {
   const half = (Math.min(win.width - 48, 400) - 40 - 10) / 2 - 24;
   const btnPx = 17 * Math.min(win.fontScale || 1, 1.5);
   const fitsHalf = (t: string) => { let em = 0; for (const ch of t.replace(/[\u00AD\u2060]/g, '')) em += WIDE.test(ch) ? 1 : 0.6; return em * btnPx <= half; };
-  const stack = !!look.stack || cur.buttons.length > 2 || (cur.buttons.length === 2 && !cur.buttons.every((b) => fitsHalf(shown(b.text))));
+  // 큰 글씨(AX, 배율 1.6 이상)에선 단추 글을 막지 않는다 — iOS 경고창처럼 늘 세로로 쌓고 글이 커지면 줄을 바꾼다(12-01 종인님 '정석대로', ihwa-design 큰 글씨 ⑦ — 응원석 제안).
+  const ax = (win.fontScale || 1) >= 1.6;
+  const stack = ax || !!look.stack || cur.buttons.length > 2 || (cur.buttons.length === 2 && !cur.buttons.every((b) => fitsHalf(shown(b.text))));
   // 세로일 때 취소는 맨 아래로(누른 순번은 원래 순번 그대로 돌려준다)
   const order = cur.buttons.map((b, i) => ({ b, i }));
   // 제목 칸 폭: 카드(화면 − 좌우 24, 최대 400) − 카드 안쪽 20×2 − 제목 안쪽 8×2, 제목 띠면 띠 안쪽 32×2(띠는 카드 안쪽 여백을 넘어 그림)
@@ -311,7 +313,9 @@ export function AppDialogHost(props: Look) {
                 <Pressable key={i} onPress={() => pick(i)} disabled={!!b.disabled} accessibilityRole="button" accessibilityLabel={spoken(shown(b.text))} accessibilityState={{ disabled: !!b.disabled }} style={({ pressed }) => [st.btn, !stack && st.btnFlex, { backgroundColor: bg, opacity: b.disabled || b.dim ? (pressed && !b.disabled ? 0.3 : 0.4) : pressed ? 0.7 : 1 }, bl?.radius != null && { borderRadius: bl.radius }, bl?.border != null && { borderWidth: 1, borderColor: bl.border }, bl?.back && { overflow: 'hidden' }]}>
                   {({ pressed }) => (<>
                   {bl?.back && <View pointerEvents="none" style={st.fill}>{bl.back(pressed)}</View>}
-                  <Text style={[st.btnText, { color: fg, fontWeight: k === 'cancel' ? '600' : '700' }]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.5}>{shown(b.text)}</Text>
+                  {ax
+                    ? <Text style={[st.btnText, st.btnTextAx, { color: fg, fontWeight: k === 'cancel' ? '600' : '700' }]} allowFontScaling lineBreakStrategyIOS="hangul-word">{shown(b.text)}</Text>
+                    : <Text style={[st.btnText, { color: fg, fontWeight: k === 'cancel' ? '600' : '700' }]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.5}>{shown(b.text)}</Text>}
                   </>)}
                 </Pressable>
               );
@@ -341,6 +345,7 @@ const st = StyleSheet.create({
   stack: { flexDirection: 'column' },
   btn: { minHeight: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   btnFlex: { flex: 1 },
+  btnTextAx: { textAlign: 'center', paddingVertical: 10 },
   btnText: { fontSize: 17 },
   fill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
   orn: { position: 'absolute', width: 14, height: 14 },

@@ -30,8 +30,8 @@ const fitStyle = (style: StyleProp<TextStyle>, scale: number): StyleProp<TextSty
 };
 
 // 두 줄 이름을 줄마다 한 줄짜리 글자로 그려 따로 줄여 맞춘다 — numberOfLines 2 + adjustsFontSizeToFit 대신.
-// 좁은 칸(세그먼트·스위치 옆 이름 등)은 상한 1.3이 기본.
-export function FitLines({ text, style, max = 1.3, min = 0.5, align = 'left' }: { text: string; style?: StyleProp<TextStyle>; max?: number; min?: number; align?: 'left' | 'right' | 'center' }) {
+// 좁은 칸(세그먼트·스위치 옆 이름 등)은 상한 1.2가 기본(12-01 ihwa-design 큰 글씨 ⑦(나) 고정 자리, 전엔 1.3).
+export function FitLines({ text, style, max = 1.2, min = 0.5, align = 'left' }: { text: string; style?: StyleProp<TextStyle>; max?: number; min?: number; align?: 'left' | 'right' | 'center' }) {
   const parts = splitTwo(text).split('\n');
   const { fontScale } = useWindowDimensions();
   style = fitStyle(style, Math.min(Math.max(fontScale, 1), max));
