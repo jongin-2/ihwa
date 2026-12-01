@@ -50,6 +50,10 @@ export type Look = {
   cornerOrnament?: ColorValue;
   titleBand?: { from: ColorValue; to: ColorValue; text: ColorValue; line: ColorValue; topLight?: ColorValue; bottomLine?: ColorValue; back?: () => ReactNode; textStyle?: TextStyle };
   buttons?: Partial<Record<Kind, ButtonLook>>;
+  // overlay: 창(Modal) 안 맨 위에 앱이 그릴 것 — 인터넷 끊김 막기 화면처럼 떠 있는 창까지 덮어야 할 때(12-01 맵나이츠 '온라인에서만').
+  // 창은 네이티브 Modal이라 앱 루트에 둔 막기 화면이 그 아래로 깔린다. 뿌리 Host에 한 번 주면 시트 안 Host도 물려받는다.
+  // 돌려준 것이 화면 전체를 덮으려면 스스로 absoluteFill이어야 한다. 안 주거나 null이면 지금과 같다.
+  overlay?: () => ReactNode;
 };
 type Layer = { look: Look; cur: Req | null; give: (r: Req | null) => void; redraw: () => void };
 
@@ -315,6 +319,7 @@ export function AppDialogHost(props: Look) {
           </View>
         </Pressable>
       </Pressable>
+      {look.overlay?.()}
     </Modal>
   );
 }
