@@ -113,6 +113,7 @@
 | 운영자 서버(Cloudflare) — 점수·일정·순위 | 응원석 | 접속 정보 | <!-- 앱만 cheerseat -->
 | 운영자 서버(Cloudflare) — 노선·열차·말풍선·순위·광고판 그림 | 한배 | 접속 정보 | <!-- 앱만 sameboat -->
 | 운영자 서버(Cloudflare) — 게임 저장·순위 | 알롱 | 접속 정보 | <!-- 앱만 allong -->
+| 언론사 웹사이트 — 뉴스 사진·원문 | 응원석 | 접속 정보 |
 | Apple 푸시 알림 서비스(APNs) — 잠금 화면·위젯 점수 | 응원석 | 1절의 토큰 |
 | Apple App Attest — 앱 변조 확인 | 차곡·응원석·알롱·한배 | 앱 확인 값 |
 | Google Play Integrity(Google) — 앱 확인 | 한배(Android) | 앱 확인 값과 기기 판정 정보 |
@@ -318,6 +319,7 @@ When an app makes a request to the external services below, connection details s
 | Operator's server (Cloudflare) — scores, schedules and standings | CheerSeat | Connection details | <!-- 앱만 cheerseat -->
 | Operator's server (Cloudflare) — lines, trains, bubbles, rankings and billboard images | SameBoat | Connection details | <!-- 앱만 sameboat -->
 | Operator's server (Cloudflare) — game saves and rankings | Allong | Connection details | <!-- 앱만 allong -->
+| News publishers' websites — news photos and articles | CheerSeat | Connection details |
 | Apple Push Notification service (APNs) — Lock Screen and widget scores | CheerSeat | The tokens in section 1 |
 | Apple App Attest — app integrity check | Chagok, CheerSeat, Allong, SameBoat | Integrity check data |
 | Google Play Integrity (Google) — app integrity check | SameBoat (Android) | Integrity check data and device verdict |
