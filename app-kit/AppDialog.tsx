@@ -10,6 +10,7 @@
 //    큰 글씨: 제목·설명은 줄이지 않고 글 칸만 스크롤(카드 최대 85%), 단추 글자는 1.5(11-13 주량체커 비평: 1.3이면 AX5에서 단추가 창에서 가장 작음 — 제목 상한과 같게)·한 줄 줄여 맞추기, 단추 높이 최소 50(11-11 공통안, 10-30 주량체커 SET-43).
 //    제목은 상한 2.65, 가장 긴 낱말이 한 줄에 안 들면 그 제목만 상한을 낮춤(11-13 맵나이츠 AX5 "로그아웃할까/요?"). 제목 띠가 있으면 띠가 카드 맨 위에 붙는다.
 //    긴 낱말: 앱이 setDialogText(softHyphen)를 한 번 부르면 제목·설명·단추에 숨은 하이픈이 들어간다 — 공용 사본(LegalDocView·UpdatePrompt)이 여는 창에도(11-11 주량체커 AX5 fr 'Supprim/er').
+//    창 안에 입력 칸이 있으면 키보드 높이만큼 카드를 올린다(11-30 맵나이츠).
 //  · 바깥을 누르거나 뒤로 가기면 취소 단추(kind 'cancel')를 누른 것과 같다 — 취소 단추가 없거나 dismissable: false면 닫히지 않는다.
 //  · 창이 떠 있는 동안 새 요청은 줄을 서서 차례로 뜬다.
 //  · 층(10-27 알롱): 네이티브 시트(pageSheet·modal 화면)가 떠 있으면 앱 뿌리의 RN Modal은 "already presenting"으로 뜨지 않는다.
@@ -31,7 +32,7 @@
 // 공용 원본 LegalDocView(메일 주소 복사 알림)·UpdatePrompt(업데이트 안내)가 './AppDialog'로 이 파일을 쓴다 — 셋을 같은 폴더에 함께 복사한다.
 // 필요한 라이브러리: 없음(react-native만).
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, View, useColorScheme, useWindowDimensions, type ColorValue, type TextStyle } from 'react-native';
+import { Alert, Keyboard, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useColorScheme, useWindowDimensions, type ColorValue, type TextStyle } from 'react-native';
 
 // disabled: 흐림(투명도 0.4·누름 무시) — body 안에서 고르기 전엔 실행 단추를 막을 때. 고른 뒤엔 updateDialog로 바꾼다(11-12 맵나이츠 신고 사유·골드 모자람).
 // dim: 모양만 흐림(투명도 0.4)·누름은 그대로 — 눌렀을 때 왜 안 되는지 알려 줄 때(앱이 그 순번을 받아 토스트 등, 11-13 맵나이츠 골드 부족 [사기]).
@@ -187,6 +188,14 @@ export function AppDialogHost(props: Look) {
   // 첫 화면에 띠가 안 보였다(11-13 알롱 de AX5 계정 삭제 창). 창마다 다른 값이라 이전 창의 띠도 남지 않는다.
   const [moreFor, setMoreFor] = useState<Req | null>(null);
   const [hyFor, setHyFor] = useState<Req | null>(null);
+  // 키보드가 올라오면 그 높이만큼 덮개 아래를 띄워 카드를 키보드 위 가운데로 — 창 안 입력 칸(수량·이름)을 누르면 키보드가 단추를 가렸다(11-30 맵나이츠).
+  const [kb, setKb] = useState(0);
+  useEffect(() => {
+    const ios = Platform.OS === 'ios';
+    const show = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', (e) => setKb(e.endCoordinates.height));
+    const hide = Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', () => setKb(0));
+    return () => { show.remove(); hide.remove(); };
+  }, []);
   const me = useRef<Layer>({ look: props, cur: null, give: setCur, redraw: () => setTick((n) => n + 1) }).current;
   me.look = props;
   useEffect(() => {
@@ -247,7 +256,7 @@ export function AppDialogHost(props: Look) {
   if (stack) order.sort((x, y) => Number(x.b.kind === 'cancel') - Number(y.b.kind === 'cancel'));
   return (
     <Modal transparent animationType="fade" visible onRequestClose={() => { if (closable) pick(cancel); }}>
-      <Pressable style={st.scrim} onPress={() => closable && pick(cancel)} accessible={false}>
+      <Pressable style={[st.scrim, kb > 0 && { paddingBottom: kb }]} onPress={() => closable && pick(cancel)} accessible={false}>
         <Pressable style={[st.card, { backgroundColor: c.card }, look.radius != null && { borderRadius: look.radius }, look.titleBand && { paddingTop: 0 }, look.frame ? { borderWidth: 2, borderColor: look.frame.border } : dark && st.cardDark]} accessible={false} accessibilityViewIsModal>
           <DialogFrame look={look} />
           {/* 큰 글씨(AX)를 줄이지 않는다 — 글이 길면 이 칸만 스크롤하고 버튼은 늘 보인다(iOS 기본 경고창과 같음, ihwa-design '큰 글씨'). */}
@@ -317,6 +326,6 @@ const st = StyleSheet.create({
   ornH: { position: 'absolute', width: 14, height: 2 },
   ornV: { position: 'absolute', width: 2, height: 14 },
   band: { marginHorizontal: -20, paddingVertical: 9, paddingHorizontal: 32, borderTopWidth: 1, borderBottomWidth: 1, overflow: 'hidden', justifyContent: 'center' },
-  bandTitle: { paddingHorizontal: 0, lineHeight: 24 },
+  bandTitle: { paddingHorizontal: 0 }, // 줄 높이 고정 금지 — 24 고정이면 AX5에서 띠 글자 위아래가 잘렸다(11-30 맵나이츠), 띠 없는 제목처럼 글자 크기를 따라감
   diamond: { position: 'absolute', top: '50%', marginTop: -3.5, width: 7, height: 7, transform: [{ rotate: '45deg' }] },
 });
