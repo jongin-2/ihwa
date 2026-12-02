@@ -32,9 +32,12 @@
   <div class="stage" id="stage"><iframe id="frame" title="화면 미리보기"></iframe></div>
 </div>
 <script>
-  var SCREENS = __SCREENS__;            // [{key, label, html(base64)}]
+  var SCREENS = __SCREENS__;            // [{key, label, gz, html(base64 — gz면 gzip 뒤 base64)}]
   var MAX_W = 1400;                     // 넓은 목업을 줄여 맞출 때의 최대 폭(반응형으로 안 되는 것만)
-  function decode(b64) { var s = atob(b64), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return new TextDecoder('utf-8').decode(b); }
+  function bytes(b64) { var s = atob(b64), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+  // gz면 DecompressionStream으로 풂(Safari 16.4·Chrome·Firefox) — 12-02 16MB 한도 대응
+  function decode(s) { var b = bytes(s.html); return s.gz ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : Promise.resolve(new TextDecoder('utf-8').decode(b)); }
+  var showing = '';
   var tabs = document.getElementById('tabs'), frame = document.getElementById('frame'), stage = document.getElementById('stage');
   // 목업을 먼저 화면 폭으로 그려 보고, 실제 내용 폭이 더 넓으면 그 폭으로 다시 그린 뒤 화면 폭에 맞게 통째로 줄인다.
   function fit() {
@@ -97,7 +100,7 @@
   function show(key) {
     var s = SCREENS.find(function (x) { return x.key === key; }) || SCREENS[0];
     tabs.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.key === s.key); if (b.dataset.key === s.key) b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); });
-    frame.srcdoc = decode(s.html);
+    showing = s.key; decode(s).then(function (h) { if (showing === s.key) frame.srcdoc = h; });
     try { history.replaceState(null, '', '#' + s.key); } catch (e) {}
   }
   SCREENS.forEach(function (s) { var b = document.createElement('button'); b.className = 'tab'; b.textContent = s.label; b.dataset.key = s.key; b.onclick = function () { show(s.key); }; tabs.appendChild(b); });

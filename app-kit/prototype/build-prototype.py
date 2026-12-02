@@ -9,7 +9,7 @@
 #   impl/out/review/index.html     ← impl/prototype/review-template.html + impl/out/review/body.html(없으면 "진행 중인 시안 없음")
 # 2026-10-15 네 앱 통일(종인님 "통일하게 해", "모바일에서 주로 보는 것도 고려", "반응형으로 하면 되는거 아니야?").
 # 2026-11-06 디자인 시스템·컴포넌트 탭 추가(종인님 "프로토타입이 앱마다 다 다르고 엉망 … 최신 디자인 시스템이랑 컴포넌트랑 각 화면이 있어야지").
-import base64, html, json, os, re, subprocess, sys
+import base64, gzip, html, json, os, re, subprocess, sys
 
 
 def repo_root(p=os.path.dirname(os.path.abspath(__file__))):
@@ -150,7 +150,8 @@ screens = []
 
 
 def add(key, label, text):
-    screens.append({'key': key, 'label': label, 'html': base64.b64encode(inline_shared(text).encode()).decode()})
+    # gzip 뒤 base64 — 그림 data URI·공용 CSS가 화면마다 다시 base64 되어 16MB(Artifact 한도)를 넘던 것(12-02 알롱 1.1.0 18.2MB), mtime=0으로 같은 입력은 같은 결과
+    screens.append({'key': key, 'label': label, 'gz': 1, 'html': base64.b64encode(gzip.compress(inline_shared(text).encode(), 9, mtime=0)).decode()})
 
 
 if HAS_DS:
