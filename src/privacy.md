@@ -118,7 +118,8 @@
 | Apple App Attest — 앱 변조 확인 | 차곡·응원석·알롱·한배 | 앱 확인 값 |
 | Google Play Integrity(Google) — 앱 확인 | 한배(Android) | 앱 확인 값과 기기 판정 정보 |
 | Google ML Kit — 말풍선 번역·언어 확인 | 한배(Android) | 기기 정보·앱 버전·설치별 무작위 식별값·고른 언어(번역 문장은 보내지 않음), 번역 모델을 받을 때의 접속 정보 |
-| YouTube(Google) — 광고판 영상, 누를 때만 | 한배 | 재생할 때 YouTube가 받는 접속 정보·기기 정보 |
+| YouTube(Google) — 광고판 영상과 링크, 누를 때만 | 한배 | 재생·열 때 YouTube가 받는 접속 정보·기기 정보 |
+| App Store·Google Play 웹 페이지 — 광고판 링크, 누를 때만 | 한배 | 접속 정보 |
 
 ### 4. 기기 권한
 
@@ -324,7 +325,8 @@ When an app makes a request to the external services below, connection details s
 | Apple App Attest — app integrity check | Chagok, CheerSeat, Allong, SameBoat | Integrity check data |
 | Google Play Integrity (Google) — app integrity check | SameBoat (Android) | Integrity check data and device verdict |
 | Google ML Kit — bubble translation and language detection | SameBoat (Android) | Device information, app version, a random identifier for each installation and the languages you chose (the sentences being translated are never sent), plus connection details when a translation model is downloaded |
-| YouTube (Google) — billboard videos, only when you tap | SameBoat | Connection and device information YouTube receives during playback |
+| YouTube (Google) — billboard videos and links, only when you tap | SameBoat | Connection and device information YouTube receives when playing or opening |
+| App Store and Google Play web pages — billboard links, only when you tap | SameBoat | Connection details |
 
 ### 4. Device permissions
 
