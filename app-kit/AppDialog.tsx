@@ -50,6 +50,10 @@ export type Look = {
   cornerOrnament?: ColorValue;
   titleBand?: { from: ColorValue; to: ColorValue; text: ColorValue; line: ColorValue; topLight?: ColorValue; bottomLine?: ColorValue; back?: () => ReactNode; textStyle?: TextStyle };
   buttons?: Partial<Record<Kind, ButtonLook>>;
+  // overlay: 창(Modal) 안 맨 위에 앱이 그릴 것 — 인터넷 끊김 막기 화면처럼 떠 있는 창까지 덮어야 할 때(12-01 맵나이츠 '온라인에서만').
+  // 창은 네이티브 Modal이라 앱 루트에 둔 막기 화면이 그 아래로 깔린다. 뿌리 Host에 한 번 주면 시트 안 Host도 물려받는다.
+  // 돌려준 것이 화면 전체를 덮으려면 스스로 absoluteFill이어야 한다. 안 주거나 null이면 지금과 같다.
+  overlay?: () => ReactNode;
 };
 type Layer = { look: Look; cur: Req | null; give: (r: Req | null) => void; redraw: () => void };
 
@@ -80,25 +84,39 @@ export function titleMul(text: string, fontSize: number, width: number): number 
   return em ? Math.max(1, Math.min(TITLE_MUL, width / (fontSize * em))) : TITLE_MUL;
 }
 
-/** 제목은 먼저 숨은 하이픈 없이 그리고, 실제 줄 나눔(onTextLayout)이 하이픈 넣은 낱말 안에서 일어났을 때만 하이픈을 넣어 다시 그린다.
+/** 제목은 먼저 숨은 하이픈 없이 그리고, 실제 줄 나눔(onTextLayout)이 하이픈 넣은 낱말 안에서 일어났을 때만 그 낱말에 하이픈을 넣어 다시 그린다.
  *  글자 폭 어림으로 판정하면 글꼴·글자마다 틀렸다(11-22 맵나이츠 de AX5 'Konto lö-/schen?' — 하이픈이 있으면 줄을 끝까지 채우느라 둘째 줄에 들어갈 낱말도 꺾임,
  *  한배 ru AX5 'почты ско-/пирован' — 키릴 굵은 글자 실측 약 0.57em인데 어림 0.66em이라 들어가는 낱말을 못 들어간다고 봄).
- *  hyText = 하이픈 든 제목, lines = 하이픈을 뺀 글로 그린 줄들의 글자. 하이픈 든 낱말 한가운데에서 줄이 나뉘었으면 참. */
-export function brokeInsideShyWord(hyText: string, lines: readonly string[]): boolean {
-  const spans: [number, number][] = [];
+ *  낱말은 공백과 진짜 하이픈·빗금에서 나눈다(titleMul과 같은 기준) — 공백만 보면 'E-Mail-|Adresse'처럼 진짜 하이픈 뒤 정상 줄바꿈도 낱말 안으로 보고
+ *  하이픈을 켜 'ko-/piert'가 꺾였다(11-24 한배 de AX5, 응원석 es 'Actualiza-/ción dispo-/nible').
+ *  하이픈은 안에서 나뉜 낱말에만 남긴다 — 제목 전체를 켜면 들어갈 낱말까지 꺾였다(11-24 차곡 de AX5 'Kontoverbin-/dung tren-/nen?').
+ *  hyText = 하이픈 든 제목, lines = 하이픈을 뺀 글로 그린 줄들의 글자. 돌려주는 값 = 한가운데에서 줄이 나뉜 하이픈 든 낱말의 순번(TOKEN 토막 순번). */
+const TOKEN = /\s+|[-‐–—/]|[^\s\-‐–—/]+/g;
+export function shyWordsBroken(hyText: string, lines: readonly string[]): number[] {
+  const spans: [number, number, number][] = [];
   let out = 0;
-  for (const m of hyText.match(/\s+|[^\s]+/g) ?? []) {
+  (hyText.match(TOKEN) ?? []).forEach((m, i) => {
     const clean = m.replace(/\u00AD/g, '');
-    if (m.includes('\u00AD')) spans.push([out, out + clean.length]);
+    if (m.includes('\u00AD')) spans.push([out, out + clean.length, i]);
     out += clean.length;
-  }
+  });
+  const hit = new Set<number>();
   let at = 0;
   for (let i = 0; i < lines.length - 1; i++) {
     at += lines[i].length;
-    if (spans.some(([s, e]) => at > s && at < e)) return true;
+    for (const [s, e, k] of spans) if (at > s && at < e) hit.add(k);
   }
-  return false;
+  return [...hit];
 }
+export function brokeInsideShyWord(hyText: string, lines: readonly string[]): boolean {
+  return shyWordsBroken(hyText, lines).length > 0;
+}
+/** words(shyWordsBroken 결과)에 든 낱말만 숨은 하이픈을 남기고 나머지는 뺀다. */
+export function keepShyIn(hyText: string, words: readonly number[]): string {
+  return (hyText.match(TOKEN) ?? []).map((m, i) => (words.includes(i) ? m : m.replace(/\u00AD/g, ''))).join('');
+}
+/** 화면 읽기(VoiceOver·TalkBack) 이름 — 숨은 하이픈·낱말 이음(U+2060)을 뺀다(11-24 맵나이츠 de 'Ak­tua­li­sie­ren'가 그대로 이름에 들어감, ihwa-design '화면 읽기엔 안 들어감'). */
+const spoken = (t: string) => t.replace(/[\u00AD\u2060]/g, '');
 
 let shown: (t: string) => string = (t) => t;
 /** 앱 뿌리에서 한 번 — 창에 그릴 글자 변환(보통 makeSoftHyphen(앱 낱말).softHyphen). 기본은 그대로. iOS 경고창 대신 띄울 땐 쓰지 않는다. */
@@ -187,7 +205,7 @@ export function AppDialogHost(props: Look) {
   // 띠를 켠 창(요청)을 기억한다 — 참·거짓 하나로 두고 cur가 바뀔 때 effect로 끄면, 창이 열린 직후의 레이아웃 판정(참)을 effect가 뒤에서 덮어
   // 첫 화면에 띠가 안 보였다(11-13 알롱 de AX5 계정 삭제 창). 창마다 다른 값이라 이전 창의 띠도 남지 않는다.
   const [moreFor, setMoreFor] = useState<Req | null>(null);
-  const [hyFor, setHyFor] = useState<Req | null>(null);
+  const [hy, setHy] = useState<{ r: Req; w: number[] } | null>(null);
   // 키보드가 올라오면 그 높이만큼 덮개 아래를 띄워 카드를 키보드 위 가운데로 — 창 안 입력 칸(수량·이름)을 누르면 키보드가 단추를 가렸다(11-30 맵나이츠).
   const [kb, setKb] = useState(0);
   useEffect(() => {
@@ -229,7 +247,9 @@ export function AppDialogHost(props: Look) {
   const half = (Math.min(win.width - 48, 400) - 40 - 10) / 2 - 24;
   const btnPx = 17 * Math.min(win.fontScale || 1, 1.5);
   const fitsHalf = (t: string) => { let em = 0; for (const ch of t.replace(/[\u00AD\u2060]/g, '')) em += WIDE.test(ch) ? 1 : 0.6; return em * btnPx <= half; };
-  const stack = !!look.stack || cur.buttons.length > 2 || (cur.buttons.length === 2 && !cur.buttons.every((b) => fitsHalf(shown(b.text))));
+  // 큰 글씨(AX, 배율 1.6 이상)에선 단추 글을 막지 않는다 — iOS 경고창처럼 늘 세로로 쌓고 글이 커지면 줄을 바꾼다(12-01 종인님 '정석대로', ihwa-design 큰 글씨 ⑦ — 응원석 제안).
+  const ax = (win.fontScale || 1) >= 1.6;
+  const stack = ax || !!look.stack || cur.buttons.length > 2 || (cur.buttons.length === 2 && !cur.buttons.every((b) => fitsHalf(shown(b.text))));
   // 세로일 때 취소는 맨 아래로(누른 순번은 원래 순번 그대로 돌려준다)
   const order = cur.buttons.map((b, i) => ({ b, i }));
   // 제목 칸 폭: 카드(화면 − 좌우 24, 최대 400) − 카드 안쪽 20×2 − 제목 안쪽 8×2, 제목 띠면 띠 안쪽 32×2(띠는 카드 안쪽 여백을 넘어 그림)
@@ -239,10 +259,12 @@ export function AppDialogHost(props: Look) {
   const bandSize = StyleSheet.flatten(look.titleBand?.textStyle)?.fontSize ?? 19;
   const mul = titleMul(titleText, look.titleBand ? bandSize : 19, titleW);
   // 하이픈은 실제 줄 나눔을 본 뒤에만(brokeInsideShyWord) — 창마다 기억해 이전 창 판정이 남지 않게(moreFor와 같은 방식)
-  const keepHy = hyFor === cur;
-  const titleDraw = keepHy ? titleText : titleText.replace(/\u00AD/g, '');
+  const keepHy = hy?.r === cur;
+  const titleDraw = keepHy ? keepShyIn(titleText, hy.w) : titleText.replace(/\u00AD/g, '');
   const onTitleLayout = (e: { nativeEvent: { lines: { text: string }[] } }) => {
-    if (!keepHy && brokeInsideShyWord(titleText, e.nativeEvent.lines.map((l) => l.text))) setHyFor(cur);
+    if (keepHy) return;
+    const w = shyWordsBroken(titleText, e.nativeEvent.lines.map((l) => l.text));
+    if (w.length) setHy({ r: cur, w });
   };
   // 본문은 줄이지 않되 제목보다 커지지 않게 — 긴 낱말 때문에 제목 상한이 낮아지면 회색 본문이 제목보다 커져 위계가 뒤집혔다(11-13 차곡 AX5 ru).
   // 애플 경고창의 제목(headline)·본문(footnote) AX5 크기 비 0.83을 지킨다.
@@ -271,12 +293,12 @@ export function AppDialogHost(props: Look) {
                     : <View pointerEvents="none" style={[st.fill, { top: '50%', backgroundColor: look.titleBand.to }]} />}
                   <View pointerEvents="none" style={[st.diamond, { left: 18, backgroundColor: look.titleBand.line }]} />
                   <View pointerEvents="none" style={[st.diamond, { right: 18, backgroundColor: look.titleBand.line }]} />
-                  <Text style={[st.title, st.bandTitle, { color: look.titleBand.text }, look.titleBand.textStyle]} accessibilityRole="header" lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={mul} onTextLayout={onTitleLayout}>{titleDraw}</Text>
+                  <Text style={[st.title, st.bandTitle, { color: look.titleBand.text }, look.titleBand.textStyle]} accessibilityRole="header" accessibilityLabel={spoken(titleText)} lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={mul} onTextLayout={onTitleLayout}>{titleDraw}</Text>
                 </View>
               ) : (
-                <Text style={[st.title, { color: c.text }]} accessibilityRole="header" lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={mul} onTextLayout={onTitleLayout}>{titleDraw}</Text>
+                <Text style={[st.title, { color: c.text }]} accessibilityRole="header" accessibilityLabel={spoken(titleText)} lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={mul} onTextLayout={onTitleLayout}>{titleDraw}</Text>
               )}
-              {!!cur.msg && <Text style={[st.msg, { color: c.sub }]} lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={msgMul}>{shown(cur.msg)}</Text>}
+              {!!cur.msg && <Text style={[st.msg, { color: c.sub }]} accessibilityLabel={spoken(shown(cur.msg))} lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={msgMul}>{shown(cur.msg)}</Text>}
               {cur.body != null && <View style={st.extra}>{cur.body}</View>}
             </View>
           </ScrollView>
@@ -288,10 +310,12 @@ export function AppDialogHost(props: Look) {
               const bg = bl?.bg ?? (k === 'cancel' ? c.fill : k === 'destructive' ? c.red : look.accent ?? '#0066D6'); // 기본 파랑: 흰 17pt 단추 글자는 WCAG 큰 글자(18.66px) 아님 → 4.5:1 필요, #007AFF 4.02 → #0066D6 5.42(11-19 한배)
               const fg = bl?.fg ?? (k === 'cancel' ? c.text : k === 'destructive' ? '#FFFFFF' : look.onAccent ?? '#FFFFFF');
               return (
-                <Pressable key={i} onPress={() => pick(i)} disabled={!!b.disabled} accessibilityRole="button" accessibilityState={{ disabled: !!b.disabled }} style={({ pressed }) => [st.btn, !stack && st.btnFlex, { backgroundColor: bg, opacity: b.disabled || b.dim ? (pressed && !b.disabled ? 0.3 : 0.4) : pressed ? 0.7 : 1 }, bl?.radius != null && { borderRadius: bl.radius }, bl?.border != null && { borderWidth: 1, borderColor: bl.border }, bl?.back && { overflow: 'hidden' }]}>
+                <Pressable key={i} onPress={() => pick(i)} disabled={!!b.disabled} accessibilityRole="button" accessibilityLabel={spoken(shown(b.text))} accessibilityState={{ disabled: !!b.disabled }} style={({ pressed }) => [st.btn, !stack && st.btnFlex, { backgroundColor: bg, opacity: b.disabled || b.dim ? (pressed && !b.disabled ? 0.3 : 0.4) : pressed ? 0.7 : 1 }, bl?.radius != null && { borderRadius: bl.radius }, bl?.border != null && { borderWidth: 1, borderColor: bl.border }, bl?.back && { overflow: 'hidden' }]}>
                   {({ pressed }) => (<>
                   {bl?.back && <View pointerEvents="none" style={st.fill}>{bl.back(pressed)}</View>}
-                  <Text style={[st.btnText, { color: fg, fontWeight: k === 'cancel' ? '600' : '700' }]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.5}>{shown(b.text)}</Text>
+                  {ax
+                    ? <Text style={[st.btnText, st.btnTextAx, { color: fg, fontWeight: k === 'cancel' ? '600' : '700' }]} allowFontScaling lineBreakStrategyIOS="hangul-word">{shown(b.text)}</Text>
+                    : <Text style={[st.btnText, { color: fg, fontWeight: k === 'cancel' ? '600' : '700' }]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.5}>{shown(b.text)}</Text>}
                   </>)}
                 </Pressable>
               );
@@ -299,6 +323,7 @@ export function AppDialogHost(props: Look) {
           </View>
         </Pressable>
       </Pressable>
+      {look.overlay?.()}
     </Modal>
   );
 }
@@ -320,6 +345,7 @@ const st = StyleSheet.create({
   stack: { flexDirection: 'column' },
   btn: { minHeight: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   btnFlex: { flex: 1 },
+  btnTextAx: { textAlign: 'center', paddingVertical: 10 },
   btnText: { fontSize: 17 },
   fill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
   orn: { position: 'absolute', width: 14, height: 14 },
