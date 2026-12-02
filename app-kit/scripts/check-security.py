@@ -89,6 +89,8 @@ NOT_IN_APP = {
     'picomatch': '빌드·시험 도구(metro·jest-util·RN CLI tinyglobby) — 11-18 한배 확인: @expo/cli·metro-file-map·micromatch·jest-util·fdir 경로만, 앱 코드 안 씀, Release 번들에 고유 문구 "Expected input to be a string"·POSIX_REGEX_SOURCE 0건',
     'shell-quote': 'Expo·RN 명령줄 도구', 'node-forge': 'Expo 코드 서명 도구',
     'zod': 'Expo CLI(@expo/cli) 설정 검증 — 10-24 응원석 확인: expo→@expo/cli→zod 3 한 경로, 앱 코드 안 씀, Release 번들에 ZodError 0건',
+    'ws': 'RN·Expo 개발 도구(react-native→react-devtools-core·@react-native/dev-middleware, @expo/cli, metro) — RN 앱은 네이티브 WebSocket을 씀. 12-02 차곡·코어 확인: Release Hermes 묶음에 ws 코드 0건, 권고는 서버 쪽 pong 메모리 DoS(GHSA-37g9-w4hg-h9qr)',
+    'websocket-driver': 'Node용 Firebase 실시간 DB 연결(firebase→@firebase/database→faye-websocket) — 앱 코드가 firebase/database를 안 불러오고 RN 앱은 네이티브 WebSocket. 12-02 차곡·코어 확인: Release 묶음엔 라이선스 고지 속 이름뿐, 권고 5건은 모두 서버가 받는 악성 프레임·헤더 DoS',
     'cross-spawn': 'Expo 빌드·이미지 도구(Node child_process — RN 앱에선 못 돎) — 12-01 맵나이츠·코어 확인: expo-splash-screen·expo-asset→@expo/image-utils→@expo/spawn-async, @expo/cli→@react-native/debugger-shell 두 경로뿐, 앱 코드 안 씀, Windows 배치 파일 전용 취약점(GHSA-ghv9-86vm-4v8m)',
     '@grpc/grpc-js': 'Node용 firestore만 씀 — 10-16 확인: 앱 코드가 firebase JS를 안 불러오고 RN 진입점 index.rn.js에 grpc 없음',
 }
