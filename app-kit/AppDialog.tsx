@@ -68,9 +68,9 @@ function pump() {
   top.give(top.cur);
 }
 
-// 제목 큰 글씨 상한 — TextFit titleMul(19)과 같은 값(iOS Title 3 AX5 20→53 급). 19pt가 AX5 약 3.1배면 '삭제할까요?'의 '?'가 혼자 떨어짐(11-13 차곡 1.0.6 재회귀).
+// 제목 큰 글씨 상한 — TextFit titleMul(19)과 같은 값, 상한 2배(규칙 ⑧, 12-07). 19pt가 AX5 약 3.1배면 '삭제할까요?'의 '?'가 혼자 떨어짐(11-13 차곡 1.0.6 재회귀).
 // AppDialog만 복사한 앱도 돌게 TextFit을 가져오지 않고 값을 둔다.
-const TITLE_MUL = 2.65;
+const TITLE_MUL = 2;
 // 한 낱말이 칸 폭을 넘으면 글자 단위로 꺾이므로(AX5 ko '로그아웃할까/요?', 11-13 맵나이츠) 그 제목만 상한을 낮춰 가장 긴 낱말이 한 줄에 들게 한다.
 // 낱말 폭은 글자 수로 어림(한글·한자·가나 1em, 그 밖 0.66em — 굵은 라틴·키릴 평균보다 넉넉히). 숨은 하이픈(U+00AD)·공백·하이픈에서 끊을 수 있으니 그 사이 조각으로 잰다.
 const WIDE = /[\u1100-\u11FF\u3040-\u30FF\u3130-\u318F\u4E00-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]/;
@@ -268,12 +268,12 @@ export function AppDialogHost(props: Look) {
   };
   // 본문은 줄이지 않되 제목보다 커지지 않게 — 긴 낱말 때문에 제목 상한이 낮아지면 회색 본문이 제목보다 커져 위계가 뒤집혔다(11-13 차곡 AX5 ru).
   // 애플 경고창의 제목(headline)·본문(footnote) AX5 크기 비 0.83을 지킨다.
-  const msgMul = Math.max(1, (0.83 * (look.titleBand ? bandSize : 19) * mul) / 15);
+  const msgMul = Math.min(2, Math.max(1, (0.83 * (look.titleBand ? bandSize : 19) * mul) / 15));
   const innerR = Math.max(0, (look.radius ?? 28) - (look.frame ? 2 : 0));
   // 글이 칸보다 길면 열릴 때 스크롤 표시를 한 번 보여 준다 — 잘린 게 아니라 밀면 읽힌다는 표시(애플 flashScrollIndicators 권장, 11-13 맵나이츠 AX5 ru 본문 6줄째에서 끊겨 보임).
   const edge = () => { const b = box.current; if (b.of !== cur) { b.of = cur; b.y = 0; } const m = b.h > 0 && b.c > b.h + 1 && b.y + b.h < b.c - 1; setMoreFor(m ? cur : null); };
   // 띠는 본문 한 줄 높이의 0.8배 — 20pt 고정이면 큰 글씨에서 줄 사이 빈칸만 덮어 '더 있다'가 안 보였다(11-13 응원석 ru AX5, 다음 줄이 경계 밖에 딱 걸릴 때). 마지막 보이는 줄이 흐려져 줄 위치와 상관없이 보인다.
-  const fadeH = Math.max(20, Math.round(22 * Math.min(win.fontScale || 1, msgMul) * 0.8));
+  const fadeH = Math.max(20, Math.round(22 * Math.min(Math.max(win.fontScale || 1, 1), msgMul) * 0.8));
   const flash = () => { const b = box.current; if (b.flashed !== cur && b.h > 0 && b.c > b.h + 1) { b.flashed = cur; setTimeout(() => scroll.current?.flashScrollIndicators(), 250); } };
   if (stack) order.sort((x, y) => Number(x.b.kind === 'cancel') - Number(y.b.kind === 'cancel'));
   return (
@@ -314,7 +314,7 @@ export function AppDialogHost(props: Look) {
                   {({ pressed }) => (<>
                   {bl?.back && <View pointerEvents="none" style={st.fill}>{bl.back(pressed)}</View>}
                   {ax
-                    ? <Text style={[st.btnText, st.btnTextAx, { color: fg, fontWeight: k === 'cancel' ? '600' : '700' }]} allowFontScaling lineBreakStrategyIOS="hangul-word">{shown(b.text)}</Text>
+                    ? <Text style={[st.btnText, st.btnTextAx, { color: fg, fontWeight: k === 'cancel' ? '600' : '700' }]} maxFontSizeMultiplier={2} lineBreakStrategyIOS="hangul-word">{shown(b.text)}</Text>
                     : <Text style={[st.btnText, { color: fg, fontWeight: k === 'cancel' ? '600' : '700' }]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.5}>{shown(b.text)}</Text>}
                   </>)}
                 </Pressable>

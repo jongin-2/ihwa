@@ -4,7 +4,7 @@
 모든 <Text>·<TextInput>이 글자 배율을 어떻게 받을지 밝혔는지 본다(11-13 AX5에서 약관 동의 단추가 화면 밖으로 밀려 앱을 못 넘긴 사고).
 
 규칙
-  R1  여는 태그에 `maxFontSizeMultiplier={…}`(상한) 또는 값 없는 `allowFontScaling`(자유 — 늘어나고 스크롤되는 칸의 본문) 중 하나가 있어야 한다.
+  R1  여는 태그에 `maxFontSizeMultiplier={…}`(상한)가 있어야 한다 — 상한 필수, 자유 폐지(12-07 종인님 "하한 1배 · 상한 2배", ihwa-design ⑦).
   R2  한 줄 고정(`numberOfLines={1}`)이 아닌 <Text>는 `lineBreakStrategyIOS="hangul-word"`가 있어야 한다(한글 낱말 줄바꿈).
       "standard"도 된다(조건식 안이어도) — UIKit NSParagraphStyle.h NSLineBreakStrategyStandard = 0xFFFF = 한글 어절 우선 + 끝줄 외톨이 밀어내기(11-13 알롱).
   R3  글자 크기 22 이상(style 안 `fontSize: 숫자`)은 상한이 `titleMul(…)`이거나 그 값 이하 숫자여야 한다(자유 금지).
@@ -12,9 +12,11 @@
   R5  `allowFontScaling={false}`는 쓰지 않는다(상한 1로 적는다 — 한 가지 표기). 예외: 같은 태그 style에 `cappedFontSize(`가 있으면
       (크기를 직접 계산 — maxFontSizeMultiplier는 그리기만 줄고 자리는 상한 없이 재서 옆이 밀림, 11-13 주량체커).
   앱 글자 래퍼: 파일이 Text를 'react-native'가 아닌 곳(../components/AppText 등)에서 가져오면 그 <Text>는 래퍼가 hangul-word를 걸고
-      적지 않은 것은 자유(C, 본문은 iOS처럼 끝까지 커짐 — HIG)로 본다 → R1·R2 건너뜀, R3(22pt 이상)·R4(자유+한 줄 고정)는 그대로(11-13 주량체커 제안).
+      적지 않은 것은 자유로 본다 → R2 건너뜀, 자유는 R7 위반(12-07 — 전엔 HIG대로 끝까지 커짐을 허용했음).
   R4 예외: 같은 태그에 adjustsFontSizeToFit(칸 폭에 맞춰 줄어듦) 또는 ellipsizeMode(일부러 말줄임 — iOS 설정 계정 줄 관례)가 있으면(11-13 주량체커).
   주석(// … · /* … */) 안의 <Text> 글자는 태그로 보지 않는다(문자열 안 '//'는 주석 아님).
+  R7  값 없는 `allowFontScaling`(자유)·래퍼가 상한 없이 그리는 글자는 금지 — maxFontSizeMultiplier={FONT_CAP.body}(2). 숫자 상한은 2 이하(12-07).
+      하한 1배는 글자 태그가 아니라 앱 시작 때 iOS 글자 크기 범주를 Large 아래로 안 내려가게 하는 방식(원본 알롱 1.1.0 AppDelegate)이라 여기선 보지 않는다.
   R6  한 줄 줄이기(adjustsFontSizeToFit)를 쓰는 <Text>의 style(태그 안이나 같은 파일 StyleSheet)에 lineHeight·고정 height를 직접 두지 않는다
       — iOS에서 글자가 4pt까지 줄어든다(11-13 알롱 69d168c5). 줄 높이가 필요하면 TextFit의 fitBox(줄 높이, 배율)를 같은 태그에.
 
@@ -33,7 +35,7 @@ SKIP = {'AppDialog.tsx', 'TextFit.tsx', 'LegalDocView.tsx'}  # 공용 사본 파
 
 
 def title_mul(size):
-    return 1.76 if size >= 34 else 2.07 if size >= 28 else 2.3 if size >= 24 else 2.55 if size >= 22 else 2.65
+    return 1.76 if size >= 34 else 2  # 상한 2배(12-07) — 34pt 이상만 1.76
 
 
 def mask_comments(src):
@@ -133,7 +135,15 @@ def check(rel, src):
         if off and 'cappedFontSize(' not in tag:
             out.append((line, 'R5 allowFontScaling={false} 대신 maxFontSizeMultiplier={1}'))
         if not capm and not free and not off:
-            out.append((line, f'R1 <{name}>에 maxFontSizeMultiplier(상한)나 allowFontScaling(자유)이 없음'))
+            out.append((line, f'R1 <{name}>에 maxFontSizeMultiplier(상한)가 없음'))
+        if free and not capm:
+            out.append((line, 'R7 자유 금지 — maxFontSizeMultiplier={FONT_CAP.body}, 규칙 ⑧(R7 상한 2배, 12-07)'))
+        if capm:
+            try:
+                if float(capm.group(1)) > 2 + 1e-9:
+                    out.append((line, f'R7 상한 {capm.group(1)} > 2 — 일반 화면 상한 2배(12-07)'))
+            except ValueError:
+                pass
         if capm and free:
             out.append((line, 'R1 상한과 자유를 함께 적음 — 하나만'))
         lbs = re.search(r'lineBreakStrategyIOS=(\"[^\"]*\"|\{[^}]*\})', tag)
@@ -146,7 +156,8 @@ def check(rel, src):
                 out.append((line, f'R3 글자 {big:g}pt(22 이상)는 자유 금지 — titleMul({big:g})'))
             elif capm and 'titleMul(' not in capm.group(1):
                 try:
-                    if float(capm.group(1)) > title_mul(big) + 1e-9:
+                    v = 2.0 if 'FONT_CAP.body' in capm.group(1) else float(capm.group(1))
+                    if v > title_mul(big) + 1e-9:
                         out.append((line, f'R3 글자 {big:g}pt 상한 {capm.group(1)} > titleMul({big:g}) = {title_mul(big)}'))
                 except ValueError:
                     pass  # 식(변수·함수)은 사람이 본다
@@ -198,7 +209,7 @@ def main():
     if total:
         print(f'✗ 큰 글씨 글자 상한 위반 {total}곳 — 고친 법은 이 파일 맨 위 규칙')
         return 1
-    print(f'✓ 큰 글씨 글자 상한 — <Text>·<TextInput> 모두 상한 또는 자유를 밝힘({len(files)}개 파일)')
+    print(f'✓ 큰 글씨 글자 상한 — <Text>·<TextInput> 모두 상한(2배 이하)을 밝힘({len(files)}개 파일)')
     return 0
 
 

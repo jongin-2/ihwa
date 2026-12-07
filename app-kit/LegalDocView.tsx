@@ -129,9 +129,9 @@ export default function LegalDocView({ doc, lang, app, tint, onClose, navigation
         : { title: w[shown], button: 'close', label: closeLabel(lang, w, shown), onPress: onClose })}
       {failed ? (
         <View style={styles.center}>
-          <Text lineBreakStrategyIOS="hangul-word" style={[styles.msg, { color: subColor }]}>{w.offline}</Text>
+          <Text maxFontSizeMultiplier={2} lineBreakStrategyIOS="hangul-word" style={[styles.msg, { color: subColor }]}>{w.offline}</Text>
           <Pressable onPress={() => { setFailed(false); setLoading(true); setAttempt((a) => a + 1); }} style={styles.btn} accessibilityRole="button">
-            {({ pressed }) => <Text lineBreakStrategyIOS="hangul-word" style={[styles.retry, { color: tint }, pressed && styles.pressed]}>{w.retry}</Text>}
+            {({ pressed }) => <Text maxFontSizeMultiplier={2} lineBreakStrategyIOS="hangul-word" style={[styles.retry, { color: tint }, pressed && styles.pressed]}>{w.retry}</Text>}
           </Pressable>
         </View>
       ) : (

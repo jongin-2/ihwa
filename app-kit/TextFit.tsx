@@ -4,7 +4,8 @@ import { StyleSheet, Text, View, useWindowDimensions, type StyleProp, type TextS
 // 큰 제목 상한 — RN은 모든 글자를 같은 배율(AX5 약 3.1배)로 키우지만 iOS 글자 스타일은 제목일수록 덜 커진다(애플 HIG Dynamic Type 크기표, AX5:
 // Large Title 34→60·Title 1 28→58·Title 2 22→56·Title 3 20→53). 상한을 푼 제목이 그 이상 커져 짧은 낱말까지 꺾이던 것(es 'Jugadore/s').
 // 쓰기: <Text maxFontSizeMultiplier={titleMul(28)} …> — 22pt 이상 제목에.
-export const titleMul = (size: number) => (size >= 34 ? 1.76 : size >= 28 ? 2.07 : size >= 24 ? 2.3 : size >= 22 ? 2.55 : 2.65);
+// 상한 2배(규칙 ⑧, 12-07 종인님 "하한 1배 · 상한 2배") — 34pt 이상만 1.76(AX5 60pt).
+export const titleMul = (size: number) => (size >= 34 ? 1.76 : 2);
 
 // 두 줄까지 줄여 맞추는 이름은 iOS가 낱말 가운데서 꺾는다(ru 'Республи/ка Корея') — 가운데에 가까운 띄어쓰기에서 미리 나눈다.
 export const splitTwo = (s: string) => {
