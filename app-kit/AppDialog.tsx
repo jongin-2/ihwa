@@ -245,7 +245,7 @@ export function AppDialogHost(props: Look) {
   // 두 단추 글이 반 폭 한 줄에 안 들면 위아래로 쌓는다 — 한 줄에 맞추려 글자만 줄이면 옆 단추와 크기가 크게 달라졌다(11-13 주량체커 de AX5 'Verbindung trennen' 절반 크기).
   // iOS 경고창과 같은 규칙. 폭은 글자 수로 어림(제목과 같은 WIDE, 그 밖 0.6em), 글자 크기는 단추 상한 1.5배까지의 실제 배율.
   const half = (Math.min(win.width - 48, 400) - 40 - 10) / 2 - 24;
-  const btnPx = 17 * Math.min(win.fontScale || 1, 1.5);
+  const btnPx = 17 * Math.min(Math.max(win.fontScale || 1, 1), 1.5);
   const fitsHalf = (t: string) => { let em = 0; for (const ch of t.replace(/[\u00AD\u2060]/g, '')) em += WIDE.test(ch) ? 1 : 0.6; return em * btnPx <= half; };
   // 큰 글씨(AX, 배율 1.6 이상)에선 단추 글을 막지 않는다 — iOS 경고창처럼 늘 세로로 쌓고 글이 커지면 줄을 바꾼다(12-01 종인님 '정석대로', ihwa-design 큰 글씨 ⑦ — 응원석 제안).
   const ax = (win.fontScale || 1) >= 1.6;
