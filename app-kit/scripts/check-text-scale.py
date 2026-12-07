@@ -16,6 +16,7 @@
   R4 예외: 같은 태그에 adjustsFontSizeToFit(칸 폭에 맞춰 줄어듦) 또는 ellipsizeMode(일부러 말줄임 — iOS 설정 계정 줄 관례)가 있으면(11-13 주량체커).
   주석(// … · /* … */) 안의 <Text> 글자는 태그로 보지 않는다(문자열 안 '//'는 주석 아님).
   R7  값 없는 `allowFontScaling`(자유)·래퍼가 상한 없이 그리는 글자는 금지 — maxFontSizeMultiplier={FONT_CAP.body}(2). 숫자 상한은 2 이하(12-07).
+      @expo/ui(SwiftUI) Text는 RN 글자가 아니라 보지 않는다 — Host마다 dynamicTypeSize({ min: 'large', max: … })로 범위를 건다(12-07 알롱).
       하한 1배는 글자 태그가 아니라 앱 시작 때 iOS 글자 크기 범주를 Large 아래로 안 내려가게 하는 방식(원본 알롱 1.1.0 AppDelegate)이라 여기선 보지 않는다.
   R6  한 줄 줄이기(adjustsFontSizeToFit)를 쓰는 <Text>의 style(태그 안이나 같은 파일 StyleSheet)에 lineHeight·고정 height를 직접 두지 않는다
       — iOS에서 글자가 4pt까지 줄어든다(11-13 알롱 69d168c5). 줄 높이가 필요하면 TextFit의 fitBox(줄 높이, 배율)를 같은 태그에.
@@ -83,7 +84,7 @@ def wrapper_text(src):
     """Text를 react-native가 아닌 모듈(앱 래퍼)에서 가져오는지."""
     for m in re.finditer(r'import\s+(?:(\w+)\s*,?\s*)?(?:\{([^}]*)\})?\s*from\s*[\'"]([^\'"]+)[\'"]', src):
         names = [m.group(1) or ''] + [n.strip().split(' as ')[-1].strip() for n in (m.group(2) or '').split(',')]
-        if 'Text' in names and m.group(3) != 'react-native':
+        if 'Text' in names and m.group(3) != 'react-native' and not m.group(3).startswith('@expo/ui'):  # SwiftUI 글자는 RN 래퍼 아님 — Host dynamicTypeSize로 범위(12-07 알롱)
             return True
     return False
 
