@@ -63,7 +63,9 @@ def read(rel):
 
 
 def strip_comments(t):
-    return re.sub(r'/\*.*?\*/|//[^\n]*|<!--.*?-->', '', t, flags=re.S)
+    # data: 주소(base64 그림 등) 속 '//'와 https:// 의 '//'를 줄 주석으로 잘못 지우던 것 — 한 줄로 압축한 <style>이면 그 뒤 색을 통째로 못 봤다(12-10 알롱 회신)
+    t = re.sub(r'data:[^"\')\s]*', 'data:', t)
+    return re.sub(r'/\*.*?\*/|(?<!:)//[^\n]*|<!--.*?-->', '', t, flags=re.S)
 
 
 tokens_rel = 'prd/design-system/tokens.css'
