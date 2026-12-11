@@ -33,7 +33,7 @@
 |---|---|---|
 | 계정 식별자·알롱 번호 | 계정 | 계정 삭제 요청 뒤 14일 |
 | 게임 데이터(알롱과 이름·가방·걸음 합계·도감·처음 가 본 장소 종류 등 — 생일·좌표·지나간 칸은 빼고) | 게임 진행 저장 | 계정 삭제 요청 뒤 14일 |
-| 주간 순위(알롱 이름·알롱 번호 뒤 4자리·알롱 모습·이번 주 걸음·이긴 달롱·친밀도 합계) | 다른 이용자에게 순위 공개 | 2주 동안 새로 쓰이지 않으면 자동 삭제, 계정 삭제 때 바로 |
+| 주간 순위(알롱 이름·알롱 번호 뒤 4자리·알롱 모습·이번 주 걸음·이긴 달롱·친밀도 합계·놀이 점수) | 다른 이용자에게 순위 공개 | 2주 동안 새로 쓰이지 않으면 자동 삭제(놀이 점수가 있으면 45일), 계정 삭제 때 바로 |
 | 이메일(Apple '이메일 가리기'면 대체 주소)·만 14세 이상 여부 | 계정 연결 | 계정 삭제 요청 뒤 14일 |
 
 - 생일은 만 14세 이상 확인과 나이대 통계에 쓰고 기기에만 저장합니다. 통계에는 나이대(6구간)만 보냅니다.
@@ -205,7 +205,7 @@ ihwa.app은 GitHub Pages(GitHub, Inc., 미국)에서 제공되며, 방문 통계
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-최종 수정일: 2026-12-02
+최종 수정일: 2026-12-11
 
 ---
 
@@ -240,7 +240,7 @@ Apart from what the tables below list, what you enter in an app is stored on you
 |---|---|---|
 | Account identifier and Allong number | Account | 14 days after you request account deletion |
 | Game data (your Allong and its name, bag, step totals, collection book, kinds of places first visited and so on — never your date of birth, coordinates or the map cells you passed) | Saving game progress | 14 days after you request account deletion |
-| Weekly rankings (Allong name, last 4 characters of the Allong number, Allong appearance, this week's steps, Dallongs defeated and friendship totals) | Showing rankings to other users | Deleted automatically if not updated for two weeks, and right away when you delete your account |
+| Weekly rankings (Allong name, last 4 characters of the Allong number, Allong appearance, this week's steps, Dallongs defeated, friendship totals and play scores) | Showing rankings to other users | Deleted automatically if not updated for two weeks (45 days if there are play scores), and right away when you delete your account |
 | Email (a relay address if you use Apple's Hide My Email) and whether you are 14 or older | Account connection | 14 days after you request account deletion |
 
 - Your date of birth is used for the age check and age-group statistics and is stored on your device only. Statistics receive only an age group (one of six).
@@ -412,4 +412,4 @@ Any change to this policy is published on this page right away, except that chan
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-Last updated: 2026-12-02
+Last updated: 2026-12-11
