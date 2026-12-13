@@ -50,6 +50,8 @@ for f in scope:
         text = open(os.path.join(ROOT, f), encoding='utf-8', errors='ignore').read()
     except OSError:
         continue
+    # 목업에 넣은 그림·글꼴(base64 data URI) 속 우연 일치는 뺀다 — png·jpg 파일을 TEXT_SKIP으로 빼는 것과 같은 취지(12-13 알롱 목업에서 AKIA… 오탐). 그림·글꼴 형식만 빼고 text·json 등은 그대로 검사
+    text = re.sub(r'data:(?:image|font)/[\w+.-]+;base64,[A-Za-z0-9+/=]+', '', text)
     for pat, name in SECRET:
         if pat.search(text):
             bad.append(f'{f} — {name} 모양 문자열(진짜면 키를 폐기·재발급하고 기록에서도 걷어냄)')
