@@ -32,7 +32,7 @@
 | 정보 | 목적 | 보관 기간 |
 |---|---|---|
 | 계정 식별자·알롱 번호 | 계정 | 계정 삭제 요청 뒤 14일 |
-| 게임 데이터(알롱과 이름·가방·걸음 합계·도감·처음 가 본 장소 종류 등 — 생일·좌표·지나간 칸은 빼고) | 게임 진행 저장 | 계정 삭제 요청 뒤 14일 |
+| 게임 데이터(알롱과 이름·가방·날짜별 걸음 수·도감·처음 가 본 장소 종류 등 — 생일·좌표·지나간 칸은 빼고) | 게임 진행 저장 | 계정 삭제 요청 뒤 14일 |
 | 주간 순위(알롱 이름·알롱 번호 뒤 4자리·알롱 모습·이번 주 걸음·이긴 달롱·친밀도 합계·놀이 점수) | 다른 이용자에게 순위 공개 | 2주 동안 새로 쓰이지 않으면 자동 삭제(놀이 점수가 있으면 45일), 계정 삭제 때 바로 |
 | 이메일(Apple '이메일 가리기'면 대체 주소)·만 14세 이상 여부 | 계정 연결 | 계정 삭제 요청 뒤 14일 |
 
@@ -45,7 +45,7 @@
 
 | 정보 | 목적 | 보관 기간 |
 |---|---|---|
-| 기기 토큰(Apple이 발급하는 무작위 값)·응원팀·앱 언어 | '실시간 현황'으로 잠금 화면에 점수 띄우기 | '실시간 현황'을 끌 때까지(끄지 않고 앱을 지우면 Apple이 토큰을 무효로 할 때까지) |
+| 기기 토큰(Apple이 발급하는 무작위 값)·응원팀·앱 언어·알림 설정 | '실시간 현황'으로 잠금 화면에 점수 띄우기, '응원팀 소식 알림' 보내기 | 둘 다 끌 때까지(끄지 않고 앱을 지우면 Apple이 토큰을 무효로 할 때까지) |
 | 위젯 토큰(Apple이 발급하는 무작위 값)·응원팀 | iOS 26 이상 위젯을 점수가 바뀔 때 바로 새로 그리기 | Apple이 토큰을 무효로 할 때까지(앱 삭제 등) |
 | Apple App Attest 확인 키 | 토큰 등록이 변조되지 않은 앱에서 왔는지 확인 | 마지막으로 쓴 날부터 90일 |
 
@@ -82,9 +82,9 @@
 - **옮기는 정보·시기·방법**: 1절의 정보와 3절의 통계를, 앱을 쓸 때(토큰 등록 등) 인터넷으로 암호화해 보냅니다. <!-- 앱만 cheerseat -->
 - **옮기는 정보·시기·방법**: 1절의 정보와 3절의 통계를, 앱을 쓸 때(로그인·말풍선·대항전 등) 인터넷으로 암호화해 보냅니다. <!-- 앱만 sameboat -->
 - **보관 기간**: 1절 표의 기간, 통계는 최대 14개월.
-- **거부하는 방법과 그 결과**: 계정을 연결(로그인)하지 않거나, 연결 해제·계정 삭제를 하면 서버로 보내지 않습니다. 응원석은 '실시간 현황'을 끄고 위젯을 치우면 서버로 새로 보내지 않고, 이미 둔 위젯 토큰은 앱을 지우면 지워집니다. 그러면 기록 백업·말풍선·대항전·실시간 점수는 쓸 수 없고 나머지 기능은 그대로 쓸 수 있습니다. 알롱은 서버 저장이 게임에 꼭 필요해 거부하려면 앱을 쓰지 않아야 합니다. <!-- 전체만 -->
+- **거부하는 방법과 그 결과**: 계정을 연결(로그인)하지 않거나, 연결 해제·계정 삭제를 하면 서버로 보내지 않습니다. 응원석은 '실시간 현황'과 '응원팀 소식 알림'을 끄고 위젯을 치우면 서버로 새로 보내지 않고, 이미 둔 위젯 토큰은 앱을 지우면 지워집니다. 그러면 기록 백업·말풍선·대항전·실시간 점수는 쓸 수 없고 나머지 기능은 그대로 쓸 수 있습니다. 알롱은 서버 저장이 게임에 꼭 필요해 거부하려면 앱을 쓰지 않아야 합니다. <!-- 전체만 -->
 - **거부하는 방법과 그 결과**: 계정을 연결하지 않거나 연결 해제를 하면 서버로 보내지 않습니다. 그러면 기록 백업은 쓸 수 없고 나머지 기능은 그대로 쓸 수 있습니다. <!-- 앱만 drinkchecker,chagok -->
-- **거부하는 방법과 그 결과**: '실시간 현황'을 끄고 위젯을 치우면 서버로 새로 보내지 않고, 이미 둔 위젯 토큰은 앱을 지우면 지워집니다. 그러면 실시간 점수는 쓸 수 없고 나머지 기능은 그대로 쓸 수 있습니다. <!-- 앱만 cheerseat -->
+- **거부하는 방법과 그 결과**: '실시간 현황'과 '응원팀 소식 알림'을 끄고 위젯을 치우면 서버로 새로 보내지 않고, 이미 둔 위젯 토큰은 앱을 지우면 지워집니다. 그러면 실시간 점수는 쓸 수 없고 나머지 기능은 그대로 쓸 수 있습니다. <!-- 앱만 cheerseat -->
 - **거부하는 방법과 그 결과**: 로그인하지 않거나 계정을 삭제하면 서버로 보내지 않습니다. 그러면 말풍선·대항전은 쓸 수 없고 나머지 기능은 그대로 쓸 수 있습니다. <!-- 앱만 sameboat -->
 - **거부하는 방법과 그 결과**: 서버 저장이 게임에 꼭 필요해 거부하려면 앱을 쓰지 않아야 합니다. <!-- 앱만 allong -->
 
@@ -114,7 +114,7 @@
 | 운영자 서버(Cloudflare) — 노선·열차·말풍선·순위 | 한배 | 접속 정보 | <!-- 앱만 sameboat -->
 | 운영자 서버(Cloudflare) — 게임 저장·순위 | 알롱 | 접속 정보 | <!-- 앱만 allong -->
 | 언론사 웹사이트 — 뉴스 사진·원문 | 응원석 | 접속 정보 |
-| Apple 푸시 알림 서비스(APNs) — 잠금 화면·위젯 점수 | 응원석 | 1절의 토큰 |
+| Apple 푸시 알림 서비스(APNs) — 잠금 화면·위젯 점수, 응원팀 소식 알림 | 응원석 | 1절의 토큰 |
 | Apple App Attest — 앱 변조 확인 | 차곡·응원석·알롱·한배 | 앱 확인 값 |
 | Google Play Integrity(Google) — 앱 확인 | 한배(Android) | 앱 확인 값과 기기 판정 정보 |
 | Google ML Kit — 말풍선 번역·언어 확인 | 한배(Android) | 기기 정보·앱 버전·설치별 무작위 식별값·고른 언어(번역 문장은 보내지 않음), 번역 모델을 받을 때의 접속 정보 |
@@ -136,7 +136,7 @@
 | 알롱 | 위치(사용하는 동안, 고르면 항상) | 탐험과 걸음 세기(끄면 둘 다 못 씀) |
 | 알롱 | 알림 | 알림 보내기 |
 | 알롱 | 사진 보관함에 추가 | 방 사진을 '이미지 저장'할 때만(사진을 읽지 않음) |
-| 응원석 | 없음 | — |
+| 응원석 | 알림 | '응원팀 소식 알림'을 켤 때만 응원팀 계약·이적 확정 소식 보내기 |
 | 한배 | 위치(사용하는 동안, '대항전 알림'을 켜고 '항상 허용'하면 앱을 쓰지 않을 때도) | 고른 노선에 탔는지 확인·근처 노선 추천·판 시간에 역 근처에 오면 알림(꺼도 노선에 들어갈 수 있음) |
 | 한배 | 알림 | 설정에서 '대항전 알림'을 켤 때만(기기 안에서 만들어 보냄) |
 
@@ -148,10 +148,10 @@
 
 이용자는 언제든 자기 개인정보의 열람·정정·삭제·처리 정지를 요구하고, 계정 연결·로그인으로 한 개인정보 수집·이용 동의를 철회할 수 있습니다. 법정대리인이나 위임받은 사람도 요구할 수 있으며, 요구한 분이 본인이나 정당한 대리인인지 확인합니다.
 
-- 앱 안에서 바로: 주량체커·차곡은 '연결 해제', 알롱·한배는 '계정 삭제', 응원석은 '실시간 현황' 끄기(위젯 토큰은 앱 삭제). <!-- 전체만 -->
+- 앱 안에서 바로: 주량체커·차곡은 '연결 해제', 알롱·한배는 '계정 삭제', 응원석은 '실시간 현황'과 '응원팀 소식 알림' 끄기(위젯 토큰은 앱 삭제). <!-- 전체만 -->
 - 앱 안에서 바로: '연결 해제'. <!-- 앱만 drinkchecker,chagok -->
 - 앱 안에서 바로: '계정 삭제'. <!-- 앱만 allong,sameboat -->
-- 앱 안에서 바로: '실시간 현황' 끄기(위젯 토큰은 앱 삭제). <!-- 앱만 cheerseat -->
+- 앱 안에서 바로: '실시간 현황'과 '응원팀 소식 알림' 끄기(위젯 토큰은 앱 삭제). <!-- 앱만 cheerseat -->
 - 그 밖의 요구는 개인정보 보호책임자에게 아래 메일로 보내 주시면 10일 안에 처리 결과를 알려 드립니다.
 
 ### 6. 파기 절차와 방법
@@ -205,7 +205,7 @@ ihwa.app은 GitHub Pages(GitHub, Inc., 미국)에서 제공되며, 방문 통계
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-최종 수정일: 2026-12-11
+최종 수정일: 2026-12-16
 
 ---
 
@@ -239,7 +239,7 @@ Apart from what the tables below list, what you enter in an app is stored on you
 | Information | Purpose | Kept until |
 |---|---|---|
 | Account identifier and Allong number | Account | 14 days after you request account deletion |
-| Game data (your Allong and its name, bag, step totals, collection book, kinds of places first visited and so on — never your date of birth, coordinates or the map cells you passed) | Saving game progress | 14 days after you request account deletion |
+| Game data (your Allong and its name, bag, daily step counts, collection book, kinds of places first visited and so on — never your date of birth, coordinates or the map cells you passed) | Saving game progress | 14 days after you request account deletion |
 | Weekly rankings (Allong name, last 4 characters of the Allong number, Allong appearance, this week's steps, Dallongs defeated, friendship totals and play scores) | Showing rankings to other users | Deleted automatically if not updated for two weeks (45 days if there are play scores), and right away when you delete your account |
 | Email (a relay address if you use Apple's Hide My Email) and whether you are 14 or older | Account connection | 14 days after you request account deletion |
 
@@ -252,7 +252,7 @@ Apart from what the tables below list, what you enter in an app is stored on you
 
 | Information | Purpose | Kept until |
 |---|---|---|
-| Device token (a random value issued by Apple), team and app language | Showing the score on your Lock Screen with Live Activities | You turn Live Activities off (or, if you delete the app, until Apple invalidates the token) |
+| Device token (a random value issued by Apple), team, app language and alert settings | Showing the score on your Lock Screen with Live Activities, and sending Team News Alerts | You turn both off (or, if you delete the app, until Apple invalidates the token) |
 | Widget token (a random value issued by Apple) and team | Redrawing widgets right away when the score changes (iOS 26 or later) | Apple invalidates the token (for example, when you delete the app) |
 | Apple App Attest key | Checking that tokens are registered from the genuine app | 90 days after it was last used |
 
@@ -289,9 +289,9 @@ We do not provide your information to others. We entrust server operation and st
 - **What, when and how**: the information in section 1 and the statistics in section 3 are sent encrypted over the internet when you use the app (registering tokens and so on). <!-- 앱만 cheerseat -->
 - **What, when and how**: the information in section 1 and the statistics in section 3 are sent encrypted over the internet when you use the app (signing in, bubbles, battles and so on). <!-- 앱만 sameboat -->
 - **Retention**: as in the tables in section 1; statistics for up to 14 months.
-- **How to refuse and what happens**: if you don't connect an account (sign in), or you disconnect or delete your account, nothing is sent to the server. In CheerSeat, turn Live Activities off and remove widgets so nothing new is sent; a widget token already stored is removed when you delete the app. You then can't use record backup, bubbles, battles or live scores, but everything else keeps working. Allong needs server storage for the game, so refusing means not using the app. <!-- 전체만 -->
+- **How to refuse and what happens**: if you don't connect an account (sign in), or you disconnect or delete your account, nothing is sent to the server. In CheerSeat, turn Live Activities and Team News Alerts off and remove widgets so nothing new is sent; a widget token already stored is removed when you delete the app. You then can't use record backup, bubbles, battles or live scores, but everything else keeps working. Allong needs server storage for the game, so refusing means not using the app. <!-- 전체만 -->
 - **How to refuse and what happens**: if you don't connect an account, or you disconnect it, nothing is sent to the server. You then can't use record backup, but everything else keeps working. <!-- 앱만 drinkchecker,chagok -->
-- **How to refuse and what happens**: turn Live Activities off and remove widgets so nothing new is sent; a widget token already stored is removed when you delete the app. You then can't use live scores, but everything else keeps working. <!-- 앱만 cheerseat -->
+- **How to refuse and what happens**: turn Live Activities and Team News Alerts off and remove widgets so nothing new is sent; a widget token already stored is removed when you delete the app. You then can't use live scores, but everything else keeps working. <!-- 앱만 cheerseat -->
 - **How to refuse and what happens**: if you don't sign in, or you delete your account, nothing is sent to the server. You then can't use bubbles or battles, but everything else keeps working. <!-- 앱만 sameboat -->
 - **How to refuse and what happens**: the game needs server storage, so refusing means not using the app. <!-- 앱만 allong -->
 
@@ -321,7 +321,7 @@ When an app makes a request to the external services below, connection details s
 | Operator's server (Cloudflare) — lines, trains, bubbles and rankings | SameBoat | Connection details | <!-- 앱만 sameboat -->
 | Operator's server (Cloudflare) — game saves and rankings | Allong | Connection details | <!-- 앱만 allong -->
 | News publishers' websites — news photos and articles | CheerSeat | Connection details |
-| Apple Push Notification service (APNs) — Lock Screen and widget scores | CheerSeat | The tokens in section 1 |
+| Apple Push Notification service (APNs) — Lock Screen and widget scores, Team News Alerts | CheerSeat | The tokens in section 1 |
 | Apple App Attest — app integrity check | Chagok, CheerSeat, Allong, SameBoat | Integrity check data |
 | Google Play Integrity (Google) — app integrity check | SameBoat (Android) | Integrity check data and device verdict |
 | Google ML Kit — bubble translation and language detection | SameBoat (Android) | Device information, app version, a random identifier for each installation and the languages you chose (the sentences being translated are never sent), plus connection details when a translation model is downloaded |
@@ -343,7 +343,7 @@ You can turn any permission off anytime in your device settings, and the app's c
 | Allong | Location (while using, or always if you choose) | Exploring and counting steps (neither works without it) |
 | Allong | Notifications | Sending alerts |
 | Allong | Add to Photos | Only when you save a room photo with Save Image (the app never reads your photos) |
-| CheerSeat | None | — |
+| CheerSeat | Notifications | Sending confirmed signings and transfers for your team, only when you turn on Team News Alerts |
 | SameBoat | Location (while using; also in the background if you turn on Line Battle alerts and choose Always) | Checking you're on the line you picked, suggesting nearby lines, and alerting you near a station during a round (you can still enter a line without it) |
 | SameBoat | Notifications | Only when you turn on Line Battle alerts in Settings (created on the device) |
 
@@ -355,10 +355,10 @@ Location is used on your device only and never sent to the operator's servers. <
 
 You can ask at any time to see, correct, delete or stop the processing of your personal information, and withdraw the consent you gave by connecting an account or signing in. A legal guardian or someone you authorize can also ask on your behalf, and we will check that the request comes from you or your rightful representative.
 
-- In the app: Disconnect in DrinkChecker and Chagok, Delete Account in Allong and SameBoat, and turning Live Activities off in CheerSeat (widget tokens: delete the app). <!-- 전체만 -->
+- In the app: Disconnect in DrinkChecker and Chagok, Delete Account in Allong and SameBoat, and turning Live Activities and Team News Alerts off in CheerSeat (widget tokens: delete the app). <!-- 전체만 -->
 - In the app: Disconnect. <!-- 앱만 drinkchecker,chagok -->
 - In the app: Delete Account. <!-- 앱만 allong,sameboat -->
-- In the app: turn Live Activities off (widget tokens: delete the app). <!-- 앱만 cheerseat -->
+- In the app: turn Live Activities and Team News Alerts off (widget tokens: delete the app). <!-- 앱만 cheerseat -->
 - For anything else, email the person responsible for personal information below and we will reply with the result within 10 days.
 
 ### 6. Deletion procedure and method
@@ -412,4 +412,4 @@ Any change to this policy is published on this page right away, except that chan
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-Last updated: 2026-12-11
+Last updated: 2026-12-16
