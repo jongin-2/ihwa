@@ -134,6 +134,7 @@
 | 차곡 | 사진 보관함에 추가 | 통장 사본·리포트 이미지를 저장할 때만(사진을 읽지 않음) |
 | 차곡 | 알림 | 기록하지 않은 날 저녁 한 번(기기 안에서 예약) |
 | 알롱 | 위치(사용하는 동안, 고르면 항상) | 탐험과 걸음 세기(끄면 둘 다 못 씀) |
+| 알롱 | 동작 및 피트니스 | 걸음 세기(끄면 위치로 셈) |
 | 알롱 | 알림 | 알림 보내기 |
 | 알롱 | 사진 보관함에 추가 | 방 사진을 '이미지 저장'할 때만(사진을 읽지 않음) |
 | 응원석 | 알림 | '응원팀 소식 알림'을 켤 때만 응원팀 계약·이적 확정 소식 보내기 |
@@ -341,6 +342,7 @@ You can turn any permission off anytime in your device settings, and the app's c
 | Chagok | Add to Photos | Only when you save a passbook copy or report image (the app never reads your photos) |
 | Chagok | Notifications | One reminder in the evening on days you haven't logged (scheduled on the device) |
 | Allong | Location (while using, or always if you choose) | Exploring and counting steps (neither works without it) |
+| Allong | Motion & Fitness | Counting steps (if off, location is used instead) |
 | Allong | Notifications | Sending alerts |
 | Allong | Add to Photos | Only when you save a room photo with Save Image (the app never reads your photos) |
 | CheerSeat | Notifications | Sending confirmed signings and transfers for your team, only when you turn on Team News Alerts |
