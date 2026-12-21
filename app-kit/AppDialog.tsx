@@ -118,6 +118,21 @@ export function keepShyIn(hyText: string, words: readonly number[]): string {
 /** 화면 읽기(VoiceOver·TalkBack) 이름 — 숨은 하이픈·낱말 이음(U+2060)을 뺀다(11-24 맵나이츠 de 'Ak­tua­li­sie­ren'가 그대로 이름에 들어감, ihwa-design '화면 읽기엔 안 들어감'). */
 const spoken = (t: string) => t.replace(/[\u00AD\u2060]/g, '');
 
+/** 숨은 하이픈 든 제목을 그리는 훅 — 처음엔 하이픈 없이 그리고, onTextLayout에서 하이픈 든 낱말 한가운데서 줄이 갈렸으면 그 낱말에만 하이픈을 남겨 한 번 다시 그린다.
+ *  key가 바뀌면(기본은 글 자체) 판정을 처음부터 — 창 제목은 요청마다 key를 따로 줘 이전 창 판정이 남지 않게 한다.
+ *  쓰기: const t = useShyTitle(raw); <Text onTextLayout={t.onTextLayout}>{t.text}</Text> (12-21 알롱 OfflineGate 복제 걷어내기 제안). */
+export function useShyTitle(raw: string, key: unknown = raw): { text: string; onTextLayout: (e: { nativeEvent: { lines: { text: string }[] } }) => void } {
+  const [hy, setHy] = useState<{ k: unknown; w: number[] } | null>(null);
+  const keep = hy !== null && hy.k === key;
+  return {
+    text: keep ? keepShyIn(raw, hy.w) : raw.replace(/\u00AD/g, ''),
+    onTextLayout: (e) => {
+      if (keep) return;
+      const w = shyWordsBroken(raw, e.nativeEvent.lines.map((l) => l.text));
+      if (w.length) setHy({ k: key, w });
+    },
+  };
+}
 let shown: (t: string) => string = (t) => t;
 /** 앱 뿌리에서 한 번 — 창에 그릴 글자 변환(보통 makeSoftHyphen(앱 낱말).softHyphen). 기본은 그대로. iOS 경고창 대신 띄울 땐 쓰지 않는다. */
 export function setDialogText(fn: (t: string) => string): void { shown = fn; }
@@ -149,6 +164,9 @@ export function DialogFrame({ look }: { look: Pick<Look, 'radius' | 'frame' | 'c
 }
 
 /** 지금 떠 있는 창(가장 위 층)의 단추·글·body를 바꾼다 — body 안 선택에 따라 단추 흐림을 풀 때. 떠 있는 창이 없으면 아무것도 안 한다. */
+// 지금 창이 떠 있거나 줄 서 있는지 — '다른 창이 떠 있으면 띄우지 않는' 조건부 안내 창용(12-21 주량체커 제안)
+export function isDialogOpen(): boolean { return layers.some((l) => l.cur) || queue.length > 0; }
+
 export function updateDialog(patch: Partial<Pick<DialogOptions, 'buttons' | 'msg' | 'body'>>): void {
   const top = [...layers].reverse().find((l) => l.cur);
   if (!top || !top.cur) return;
@@ -205,7 +223,6 @@ export function AppDialogHost(props: Look) {
   // 띠를 켠 창(요청)을 기억한다 — 참·거짓 하나로 두고 cur가 바뀔 때 effect로 끄면, 창이 열린 직후의 레이아웃 판정(참)을 effect가 뒤에서 덮어
   // 첫 화면에 띠가 안 보였다(11-13 알롱 de AX5 계정 삭제 창). 창마다 다른 값이라 이전 창의 띠도 남지 않는다.
   const [moreFor, setMoreFor] = useState<Req | null>(null);
-  const [hy, setHy] = useState<{ r: Req; w: number[] } | null>(null);
   // 키보드가 올라오면 그 높이만큼 덮개 아래를 띄워 카드를 키보드 위 가운데로 — 창 안 입력 칸(수량·이름)을 누르면 키보드가 단추를 가렸다(11-30 맵나이츠).
   const [kb, setKb] = useState(0);
   useEffect(() => {
@@ -230,6 +247,8 @@ export function AppDialogHost(props: Look) {
       if (me.cur) { queue.unshift(me.cur); me.cur = null; setTimeout(pump, 600); } else pump();
     };
   }, [me]);
+  // 제목 하이픈 판정은 창(요청)마다 — 훅은 일찍 돌아가기 전에 불러야 해서 여기서(cur 없으면 빈 글).
+  const shyTitle = useShyTitle(cur ? shown(cur.title) : '', cur);
   if (!cur) return null;
   const look: Look = { ...layers[0]?.look, ...Object.fromEntries(Object.entries(props).filter(([, v]) => v !== undefined)) };
   const pick = (i: number) => {
@@ -258,14 +277,9 @@ export function AppDialogHost(props: Look) {
   const titleText = shown(cur.title);
   const bandSize = StyleSheet.flatten(look.titleBand?.textStyle)?.fontSize ?? 19;
   const mul = titleMul(titleText, look.titleBand ? bandSize : 19, titleW);
-  // 하이픈은 실제 줄 나눔을 본 뒤에만(brokeInsideShyWord) — 창마다 기억해 이전 창 판정이 남지 않게(moreFor와 같은 방식)
-  const keepHy = hy?.r === cur;
-  const titleDraw = keepHy ? keepShyIn(titleText, hy.w) : titleText.replace(/\u00AD/g, '');
-  const onTitleLayout = (e: { nativeEvent: { lines: { text: string }[] } }) => {
-    if (keepHy) return;
-    const w = shyWordsBroken(titleText, e.nativeEvent.lines.map((l) => l.text));
-    if (w.length) setHy({ r: cur, w });
-  };
+  // 하이픈은 실제 줄 나눔을 본 뒤에만(useShyTitle) — 창마다 기억해 이전 창 판정이 남지 않게(moreFor와 같은 방식)
+  const titleDraw = shyTitle.text;
+  const onTitleLayout = shyTitle.onTextLayout;
   // 본문은 줄이지 않되 제목보다 커지지 않게 — 긴 낱말 때문에 제목 상한이 낮아지면 회색 본문이 제목보다 커져 위계가 뒤집혔다(11-13 차곡 AX5 ru).
   // 애플 경고창의 제목(headline)·본문(footnote) AX5 크기 비 0.83을 지킨다.
   const msgMul = Math.min(2, Math.max(1, (0.83 * (look.titleBand ? bandSize : 19) * mul) / 15));
