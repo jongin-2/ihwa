@@ -96,6 +96,7 @@ NOT_IN_APP = {
     'plist': 'Expo 빌드 도구(expo-splash-screen→@expo/config-plugins→xcode→simple-plist→plist 3.1.1) — 12-22 한배·코어 확인: prebuild 때 Info.plist 읽기만, 앱 코드 안 씀·Release JS 묶음에 안 들어감',
     'minimatch': 'Expo 빌드 도구(expo→@expo/fingerprint·@expo/config·@expo/config-plugins·@expo/cli·@expo/metro-config→glob 10·13·14) — 12-02 맵나이츠·코어 확인: 앱 코드 안 씀, Release JS 묶음에 minimatch·globparts 0건, 고친 판(11.0.10)은 glob 10의 ^10 요구로 못 올림',
     'cross-spawn': 'Expo 빌드·이미지 도구(Node child_process — RN 앱에선 못 돎) — 12-01 맵나이츠·코어 확인: expo-splash-screen·expo-asset→@expo/image-utils→@expo/spawn-async, @expo/cli→@react-native/debugger-shell 두 경로뿐, 앱 코드 안 씀, Windows 배치 파일 전용 취약점(GHSA-ghv9-86vm-4v8m)',
+    'domutils': 'react-native-svg의 CSS 모듈 전용(react-native-svg→css-select→domutils 3.2.2) — 12-23 주량체커·코어 확인: 앱은 SvgXml만 쓰고 react-native-svg/css·SvgCss를 안 불러옴, 운영 JS 묶음 소스맵에 domutils·css-select 0건. 권고는 깊게 중첩된 문서 DoS(GHSA-42h4-gpjh-8xhf 외), 고친 판은 react-native-svg 메이저 변경 필요. 다른 앱: src에서 react-native-svg/css·SvgCss 0건이면 같은 예외',
     '@grpc/grpc-js': 'Node용 firestore만 씀 — 10-16 확인: 앱 코드가 firebase JS를 안 불러오고 RN 진입점 index.rn.js에 grpc 없음',
 }
 for f in tracked:
