@@ -211,7 +211,8 @@ export async function checkForUpdate(cfg: UpdateConfig): Promise<UpdateState> {
     ]);
     const min = typeof config?.minVersionAndroid === 'string' ? config.minVersionAndroid : null;
     const state = decideAndroid(cfg.currentVersion, info, min, config?.policy === 'game' ? 'game' : 'app');
-    if (info) cache = { at: Date.now(), key, state };
+    // 설정 파일까지 읽었을 때만 기억한다 — 못 읽은 채 기억하면 1시간 동안 긴급 강제(minVersionAndroid)가 안 먹는다(12-24)
+    if (info && config) cache = { at: Date.now(), key, state };
     return state;
   }
   if (Platform.OS !== 'ios') return NO_UPDATE;
@@ -225,8 +226,9 @@ export async function checkForUpdate(cfg: UpdateConfig): Promise<UpdateState> {
   const policy: UpdatePolicy = config?.policy === 'game' ? 'game' : 'app';
   const state = decideUpdate(cfg.currentVersion, latest?.version ?? null, min, policy, latest?.releasedAt ?? null,
     Date.now(), config?.forceEvenIfUnknown === true);
-  // 둘 다 못 읽었으면(오프라인) 기억하지 않는다 — 다음에 열 때 다시 조회
-  if (latest || config) cache = { at: Date.now(), key, state };
+  // 스토어와 설정 파일을 둘 다 읽었을 때만 기억한다 — 하나라도 못 읽은 채 기억하면 1시간 동안 긴급 강제(minVersion)가 안 먹는다(12-24).
+  // 못 읽었으면 다음에 앱을 열 때 다시 조회
+  if (latest && config) cache = { at: Date.now(), key, state };
   return state;
 }
 
