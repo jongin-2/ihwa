@@ -9,7 +9,7 @@
 #   impl/out/review/index.html     ← impl/prototype/review-template.html + impl/out/review/body.html(없으면 "진행 중인 시안 없음")
 # 2026-10-15 네 앱 통일(종인님 "통일하게 해", "모바일에서 주로 보는 것도 고려", "반응형으로 하면 되는거 아니야?").
 # 2026-11-06 디자인 시스템·컴포넌트 탭 추가(종인님 "프로토타입이 앱마다 다 다르고 엉망 … 최신 디자인 시스템이랑 컴포넌트랑 각 화면이 있어야지").
-import base64, gzip, html, json, os, re, subprocess, sys
+import base64, datetime, gzip, html, json, os, re, subprocess, sys
 
 
 def repo_root(p=os.path.dirname(os.path.abspath(__file__))):
@@ -28,6 +28,9 @@ title, accent = cfg['title'], cfg['accent']
 # 기획서(.md)는 프로토타입에 안 들어가므로 뺀다 — 넣으면 기획서 한 줄 고친 커밋이 날을 넘길 때 날짜만 바뀌어 TF 업로드가 '다시 게시'로 멈춘다(11-14 차곡 빌드 39).
 try:
     updated = subprocess.run(['git', '-C', ROOT, 'log', '-1', '--format=%cs', '--', 'prd', ':(exclude,glob)prd/**/*.md'], capture_output=True, text=True).stdout.strip()
+    # 목업을 고치고 커밋 전에 만들면 옛 커밋 날짜가 들어가, 커밋 뒤 다시 만들 때 날짜만 바뀌어 게시 해시가 어긋난다(12-24 응원석) — 커밋 안 된 목업이 있으면 오늘
+    if subprocess.run(['git', '-C', ROOT, 'status', '--porcelain', '--', 'prd', ':(exclude,glob)prd/**/*.md'], capture_output=True, text=True).stdout.strip():
+        updated = datetime.date.today().isoformat()
 except Exception:
     updated = ''
 

@@ -55,7 +55,7 @@
 | 언어 | offline | serverFailed |
 |---|---|---|
 | ko | 인터넷 연결이 필요해요 | 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요. |
-| en | Internet connection required | Couldn't connect. Please try again later. |
+| en | Internet connection required | Couldn’t connect. Please try again later. |
 | de | Internetverbindung erforderlich | Verbindung nicht möglich. Bitte versuch es später noch mal. |
 | es | Se necesita conexión a internet | No se pudo conectar. Inténtalo de nuevo más tarde. |
 | fr | Une connexion internet est nécessaire | Impossible de connecter. Veuillez réessayer plus tard. |
@@ -82,7 +82,7 @@
 | 언어 | 문구 |
 |---|---|
 | ko | 연결을 해제하지 못했어요. 다시 시도해 주세요. |
-| en | Couldn't disconnect. Please try again. |
+| en | Couldn’t disconnect. Please try again. |
 | de | Verbindung konnte nicht getrennt werden. Bitte versuch es noch mal. |
 | es | No se pudo desconectar. Inténtalo de nuevo. |
 | fr | Impossible de déconnecter. Veuillez réessayer. |
@@ -269,7 +269,7 @@ nl·pl·sv·th·cs·uk는 주량체커 1.4.7(11-07, 327e1c1)이 옮김 — sv는
 | 언어 | 문구 |
 |---|---|
 | ko | 삭제하지 못했어요 |
-| en | Couldn't Delete Account |
+| en | Couldn’t Delete Account |
 | de | Konto konnte nicht gelöscht werden |
 | es | No se pudo eliminar la cuenta |
 | fr | Impossible de supprimer le compte |

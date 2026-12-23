@@ -172,12 +172,27 @@ else:
 allowed = {norm(c) for c in cfg.get('contentColors', [])}
 
 
+JS_STR = r"""("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)"""
+
+
+def js_css(text):
+    # 스크립트가 만드는 CSS도 본다(12-14 한배 — createElement('style')에 넣은 색이 검사 밖이었음): <style> 요소에 넣는 문자열과 style.cssText 문자열
+    out = re.findall(r'\.cssText\s*\+?=\s*' + JS_STR, text)
+    for v in set(re.findall(r"([\w$]+)\s*=\s*document\.createElement\(\s*['\"`]style['\"`]\s*\)", text)):
+        for m in re.finditer(r'(?<![\w$.])' + re.escape(v) + r'\.(?:textContent|innerHTML|innerText)\s*\+?=\s*', text):
+            pos = m.end()
+            while (s := re.compile(JS_STR + r'\s*\+?\s*').match(text, pos)):   # 이어 붙인 문자열('…' + '…')까지
+                out.append(s.group(1))
+                pos = s.end()
+    return out
+
+
 def literal_colors(text):
     text = strip_comments(text)
     text = re.sub(r'<svg\b.*?</svg>', '', text, flags=re.S | re.I)          # 그림 안의 색은 내용
     text = re.sub(r'url\(\s*["\']?data:[^)]*\)', '', text)                     # 바탕 그림 data: 주소
     text = re.sub(r'<style data-shared[^>]*>.*?</style>', '', text, flags=re.S)
-    parts = re.findall(r'<style[^>]*>(.*?)</style>', text, flags=re.S | re.I) + re.findall(r'\sstyle="([^"]*)"', text)
+    parts = re.findall(r'<style[^>]*>(.*?)</style>', text, flags=re.S | re.I) + re.findall(r'\sstyle="([^"]*)"', text) + js_css(text)
     if not re.search(r'<[a-z]', text, re.I):                                   # .css 파일 그 자체
         parts = [text]
     return sorted({norm(c) for p in parts for c in COLOR.findall(p)} - allowed)
