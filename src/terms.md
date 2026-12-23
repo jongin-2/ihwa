@@ -19,10 +19,10 @@
 
 ### 2. 데이터 손실에 대한 책임
 
-사용자가 기록한 내용은 기기에 저장됩니다(자세한 수집 범위는 [개인정보처리방침](https://jongin-2.github.io/ihwa/privacy/ko/) 참고). 기기 분실·초기화·앱 삭제 또는 앱 안에서 기록을 삭제하면 기기에 저장된 데이터가 복구 불가능하게 손실될 수 있습니다. 데이터 손실에 대해 운영자는 책임지지 않습니다.
+사용자가 기록한 내용은 기기에 저장됩니다(자세한 수집 범위는 [개인정보처리방침](https://jongin-2.github.io/ihwa/privacy/ko/) 참고). 기기 분실·초기화·앱 삭제 또는 앱 안에서 기록을 삭제하면 기기에 저장된 데이터가 복구 불가능하게 손실될 수 있습니다. 데이터 손실에 대해 운영자는 책임지지 않습니다. 다만 운영자나 그 이행 보조자·피고용자의 고의 또는 중대한 과실로 생긴 손실은 그렇지 않습니다. 중요한 기록은 따로 백업해 두시길 권합니다.
 
-- **주량체커·차곡**: 계정을 연결하지 않으면 기기를 잃거나 앱을 지웠을 때 기록을 되살릴 수 없고, 운영자는 그 손실에 책임지지 않습니다. 계정 연결 시 데이터 처리는 [개인정보처리방침](https://jongin-2.github.io/ihwa/privacy/ko/)을 따릅니다.
-- **알롱**: 계정을 연결하지 않은 게스트는 앱을 지우거나 기기를 바꾸면 그 알롱을 다시 불러올 수 없고, 운영자는 그 손실에 책임지지 않습니다.
+- **주량체커·차곡**: 계정을 연결하지 않으면 기기를 잃거나 앱을 지웠을 때 기록을 되살릴 수 없고, 운영자는 그 손실에 책임지지 않습니다(운영자나 그 이행 보조자·피고용자의 고의 또는 중대한 과실은 제외). 계정 연결 시 데이터 처리는 [개인정보처리방침](https://jongin-2.github.io/ihwa/privacy/ko/)을 따릅니다.
+- **알롱**: 계정을 연결하지 않은 게스트는 앱을 지우거나 기기를 바꾸면 그 알롱을 다시 불러올 수 없고, 운영자는 그 손실에 책임지지 않습니다(운영자나 그 이행 보조자·피고용자의 고의 또는 중대한 과실은 제외).
 - **주량체커**: 앱 안에서 기록을 삭제하는 예로 설정의 "모든 기록 삭제"가 있습니다.
 
 ### 3. 보증의 부인
@@ -31,7 +31,7 @@
 
 ### 4. 책임의 제한
 
-관련 법이 허용하는 최대 한도까지, 앱 사용으로 인해 발생하는 어떠한 손해에 대해서도 운영자는 책임지지 않습니다. 다만 운영자의 고의나 중대한 과실로 생긴 손해는 그렇지 않습니다.
+관련 법이 허용하는 최대 한도까지, 앱 사용으로 인해 발생하는 어떠한 손해에 대해서도 운영자는 책임지지 않습니다. 다만 운영자나 그 이행 보조자·피고용자의 고의나 중대한 과실로 생긴 손해는 그렇지 않습니다.
 
 ### 5. 이용 연령
 
@@ -97,7 +97,7 @@
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-최종 수정일: 2026-11-19
+최종 수정일: 2026-12-23
 
 ---
 
@@ -118,10 +118,10 @@ The app is a free, personal-use app that helps you manage information you set an
 
 ### 2. Data loss
 
-The records you create are stored on your device (see the [Privacy Policy](https://jongin-2.github.io/ihwa/privacy/en/) for what is collected). Losing or resetting your device, deleting the app, or deleting records in the app can permanently delete the data stored on your device. The operator is not responsible for data loss.
+The records you create are stored on your device (see the [Privacy Policy](https://jongin-2.github.io/ihwa/privacy/en/) for what is collected). Losing or resetting your device, deleting the app, or deleting records in the app can permanently delete the data stored on your device. The operator is not responsible for data loss, except for loss caused by the intentional misconduct or gross negligence of the operator or its agents or employees. We recommend keeping your own backup of important records.
 
-- **DrinkChecker and Chagok**: if you don't connect an account, your records cannot be recovered after you lose your device or delete the app, and the operator is not responsible for that loss. If you connect an account, data is handled as described in the [Privacy Policy](https://jongin-2.github.io/ihwa/privacy/en/).
-- **Allong**: if you play as a guest without connecting an account, you can't bring that Allong back after deleting the app or changing devices, and the operator is not responsible for that loss.
+- **DrinkChecker and Chagok**: if you don't connect an account, your records cannot be recovered after you lose your device or delete the app, and the operator is not responsible for that loss (except where caused by the intentional misconduct or gross negligence of the operator or its agents or employees). If you connect an account, data is handled as described in the [Privacy Policy](https://jongin-2.github.io/ihwa/privacy/en/).
+- **Allong**: if you play as a guest without connecting an account, you can't bring that Allong back after deleting the app or changing devices, and the operator is not responsible for that loss (except where caused by the intentional misconduct or gross negligence of the operator or its agents or employees).
 - **DrinkChecker**: "Delete All Records" in Settings is an example of deleting records in the app.
 
 ### 3. Disclaimer of warranties
@@ -130,7 +130,7 @@ The app is provided "as is," without warranties of any kind, express or implied,
 
 ### 4. Limitation of liability
 
-To the maximum extent permitted by law, the operator is not liable for any damages arising from your use of the app, except for damages caused by the operator's intentional misconduct or gross negligence.
+To the maximum extent permitted by law, the operator is not liable for any damages arising from your use of the app, except for damages caused by the intentional misconduct or gross negligence of the operator or its agents or employees.
 
 ### 5. Age requirement
 
@@ -196,4 +196,4 @@ These terms are governed by the laws of the Republic of Korea. If a dispute aris
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-Last updated: 2026-11-19
+Last updated: 2026-12-23
