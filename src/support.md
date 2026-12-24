@@ -18,7 +18,7 @@
 <a id="delete"></a>
 ### 계정 삭제 요청
 
-앱 안에서 바로 지울 수 있어요. 앱을 열 수 없으면 아래 값을 적어 위 메일로 요청해 주세요. 지워지는 정보와 보관 기간은 [개인정보처리방침 1절](https://jongin-2.github.io/ihwa/privacy/ko/)과 같아요.
+앱 안에서 바로 지울 수 있어요. 앱을 열 수 없으면 아래 값을 적어 위 메일로 요청해 주세요. 지워지는 정보와 보관 기간은 [개인정보 처리방침 1절](https://jongin-2.github.io/ihwa/privacy/ko/)과 같아요.
 
 - **주량체커** — 앱: 설정 › 계정 카드 › 연결 해제(바로 지워져요) / 메일: 연결한 로그인 이메일
 - **차곡** — 앱: My › 설정 › 계정 카드 › 연결 해제(바로 지워져요) / 메일: 연결한 로그인 이메일
@@ -41,7 +41,7 @@ Apple '이메일 가리기'로 로그인했다면 iPhone 설정 › 이름 › �
 
 ### 방침과 약관
 
-개인정보를 어떻게 다루는지와 이용 조건은 모든 앱 공통 [개인정보처리방침](https://jongin-2.github.io/ihwa/privacy/ko/)과 [이용약관](https://jongin-2.github.io/ihwa/terms/ko/)에서 확인할 수 있어요.
+개인정보를 어떻게 다루는지와 이용 조건은 모든 앱 공통 [개인정보 처리방침](https://jongin-2.github.io/ihwa/privacy/ko/)과 [이용약관](https://jongin-2.github.io/ihwa/terms/ko/)에서 확인할 수 있어요.
 
 ---
 

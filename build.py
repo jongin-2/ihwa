@@ -79,7 +79,7 @@ def render(md):
         elif all(re.match(r' {0,2}- ', l) for l in b.split('\n')): out.append(bullets(b))
         else: out.append(f'<p>{inline(b)}</p>')
     return title, '\n'.join(out)
-# ---- 이전 판 보관(2026-10-10 종인님 "개인정보처리방침은 수정하면 기존 본도 볼 수 있어야 해", "이용약관도") ----
+# ---- 이전 판 보관(2026-10-10 종인님 "개인정보 처리방침은 수정하면 기존 본도 볼 수 있어야 해", "이용약관도") ----
 # 문서를 고치기 전에 지금 판을 src/archive/<문서>/<그 판의 수정일>.md로 복사해 둔다(내용은 그대로, 운영자 표기 자리도 그대로).
 # 빌드하면 /<문서>/archive/<날짜>/(+ /ko/·/en/)로 게시되고, 현재 판 끝에 '이전 버전' 목록이, 보관 판 위에는 "이전 판" 안내와 현재 판 링크가 붙는다.
 LABEL = {'ko': ('버전', '이 문서는 {d} 판입니다.', '현재 버전 보기', '현재'),
@@ -151,7 +151,7 @@ NOT_PERSONAL = ['위젯 공유', '공유 공간', 'App Group', 'shared container
 _pv = (ROOT/'src'/'privacy.md').read_text(encoding='utf-8')
 _hit = [w for w in NOT_PERSONAL if w.lower() in _pv.lower()]
 if _hit:
-    raise SystemExit(f'✋ 개인정보처리방침에 개인정보가 아닌 내용이 있습니다: {_hit} — README "방침에 쓰는 것과 쓰지 않는 것"')
+    raise SystemExit(f'✋ 개인정보 처리방침에 개인정보가 아닌 내용이 있습니다: {_hit} — README "방침에 쓰는 것과 쓰지 않는 것"')
 
 for src in sorted((ROOT/'src').glob('*.md')):
     build(full_only(fill(src.read_text())), ROOT/'docs'/src.stem, src.stem)
@@ -276,7 +276,7 @@ for old, new in REDIRECTS.items():
         target = f'../{new}/{sub}' if not sub else f'../../{new}/{sub}'
         dst.write_text(f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">'
                        f'<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}"><title>→</title></head>'
-                       f'<body><p><a href="{target}">개인정보처리방침 · Privacy Policy</a></p></body></html>\n')
+                       f'<body><p><a href="{target}">개인정보 처리방침 · Privacy Policy</a></p></body></html>\n')
         print('→', dst.relative_to(ROOT), '(이동)')
 (ROOT/'docs'/'index.html').write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' + SITE_NAME + '</title>'
-    f'<style>{CSS}</style></head><body><main><h1>' + SITE_NAME + '</h1><p><a href="privacy/">개인정보처리방침 · Privacy Policy</a></p><p><a href="terms/">이용약관 · Terms of Service</a></p><p><a href="support/">고객 지원 · Support</a></p></main></body></html>\n')
+    f'<style>{CSS}</style></head><body><main><h1>' + SITE_NAME + '</h1><p><a href="privacy/">개인정보 처리방침 · Privacy Policy</a></p><p><a href="terms/">이용약관 · Terms of Service</a></p><p><a href="support/">고객 지원 · Support</a></p></main></body></html>\n')
