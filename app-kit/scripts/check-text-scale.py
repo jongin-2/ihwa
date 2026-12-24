@@ -25,14 +25,28 @@
   python3 impl/scripts/check-text-scale.py            전체(위반이 있으면 종료 코드 1)
   python3 impl/scripts/check-text-scale.py <파일…>    그 파일만(코드 폴더 기준 경로나 절대 경로)
   python3 impl/scripts/check-text-scale.py --list     파일별 위반 수만
+  python3 impl/scripts/check-text-scale.py --config <qa-config.json 경로>   설정 파일 위치(시험용)
+앱 글자 래퍼 태그(12-24 맵나이츠 제안): impl/scripts/qa-config.json에 {"text_wrappers": ["ShyText", …]}를 적으면
+  그 이름의 태그(<ShyText …>)도 <Text>와 같은 규칙(R1·R2·R3·R4·R6·R7)으로 본다 — 래퍼가 속성을 그대로 넘기는 앱용(래퍼 안에서 대신 걸어 주는 앱은 적지 않음).
+  없거나 비어 있으면 지금과 결과가 똑같다(태그는 <Text>·<TextInput>만).
 코드 폴더는 impl/app/src, 없으면 impl/ios/src(차곡). 공용 사본(AppDialog.tsx·TextFit.tsx·LegalDocView.tsx — 파일 이름으로)은 코어 원본에서 고치므로 보지 않는다.
 """
-import os, re, sys
+import json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 SRC = next((p for p in (os.path.join(ROOT, 'impl', 'app', 'src'), os.path.join(ROOT, 'impl', 'ios', 'src')) if os.path.isdir(p)), os.path.join(ROOT, 'impl', 'app', 'src'))
 SRC_REL = os.path.relpath(SRC, ROOT)
 SKIP = {'AppDialog.tsx', 'TextFit.tsx', 'LegalDocView.tsx'}  # 공용 사본 파일 이름(원본 ihwa-site/app-kit)
+WRAPPERS = []  # qa-config.json text_wrappers — main()이 채움(식별자 모양만 받음)
+
+
+def load_wrappers(path):
+    """설정 파일의 text_wrappers(글자 래퍼 태그 이름 목록). 파일·키가 없거나 깨졌으면 빈 목록(=지금과 같음)."""
+    try:
+        names = json.load(open(path, encoding='utf-8')).get('text_wrappers', [])
+    except (OSError, ValueError, AttributeError):
+        return []
+    return [n for n in names if isinstance(n, str) and re.fullmatch(r'[A-Za-z_]\w*', n) and n not in ('Text', 'TextInput')]
 
 
 def title_mul(size):
@@ -66,7 +80,8 @@ def mask_comments(src):
 def open_tags(src):
     """(시작 위치, 태그 이름, 여는 태그 글자) — 중괄호 깊이를 세어 `>`를 찾는다(화살표 함수 `=>` 제외)."""
     # 바로 앞이 식별자 글자·'.'·'$'면 태그가 아니라 TS 제네릭(useRef<Text>(null)·Array<Text>) — 11-18 응원석 오탐
-    for m in re.finditer(r'(?<![\w.$])<(TextInput|Text)(?=[\s/>])', src):
+    names = '|'.join(sorted(['TextInput', 'Text'] + WRAPPERS, key=len, reverse=True))
+    for m in re.finditer(r'(?<![\w.$])<(' + names + r')(?=[\s/>])', src):
         depth, q = 0, m.end()
         while q < len(src):
             c = src[q]
@@ -130,13 +145,16 @@ def check(rel, src):
         free = re.search(r'\ballowFontScaling(?!\s*=)', tag) is not None
         one = re.search(r'numberOfLines=\{1\}', tag) is not None
         off = re.search(r'allowFontScaling=\{\s*false\s*\}', tag) is not None
-        wrapped = wrap and name == 'Text'
+        shown_name = name
+        if name in WRAPPERS:
+            name = 'Text'  # 설정에 적은 앱 래퍼 태그는 <Text>와 같은 규칙으로(R1·R2). 속성을 래퍼가 대신 걸어 주지 않는 앱용
+        wrapped = wrap and name == 'Text' and shown_name == 'Text'
         if wrapped and not capm and not off:
             free = True  # 래퍼 글자: 적지 않으면 자유
         if off and 'cappedFontSize(' not in tag:
             out.append((line, 'R5 allowFontScaling={false} 대신 maxFontSizeMultiplier={1}'))
         if not capm and not free and not off:
-            out.append((line, f'R1 <{name}>에 maxFontSizeMultiplier(상한)가 없음'))
+            out.append((line, f'R1 <{shown_name}>에 maxFontSizeMultiplier(상한)가 없음'))
         if free and not capm:
             out.append((line, 'R7 자유 금지 — maxFontSizeMultiplier={FONT_CAP.body}, 규칙 ⑧(R7 상한 2배, 12-07)'))
         if capm:
@@ -180,6 +198,12 @@ def check(rel, src):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     only_list = '--list' in sys.argv
+    cfg = os.path.join(ROOT, 'impl', 'scripts', 'qa-config.json')
+    if '--config' in sys.argv:
+        i = sys.argv.index('--config')
+        cfg = sys.argv[i + 1] if i + 1 < len(sys.argv) else cfg
+        args = [a for a in args if a != cfg]
+    WRAPPERS[:] = load_wrappers(cfg)
     files = []
     if args:
         for a in args:

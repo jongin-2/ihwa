@@ -7,7 +7,7 @@ const body = src.slice(src.indexOf('const TOKEN ='), src.indexOf('/** 화면 읽
   .replace(/export /g, '').replace(/new Set<number>\(\)/g, 'new Set()')
   .replace(/: readonly (string|number)\[\]|: \[number, number, number\]\[\]|\): (number\[\]|boolean|string) \{/g, (m) => (m.startsWith(')') ? ') {' : ''))
   .replace(/\(hyText: string, /g, '(hyText, ');
-const { f, keep, words } = new Function(`${body};return { f: brokeInsideShyWord, keep: keepShyIn, words: shyWordsBroken };`)();
+const { f, keep, words, next } = new Function(`${body};return { f: brokeInsideShyWord, keep: keepShyIn, words: shyWordsBroken, next: nextShyWords };`)();
 const S = '­';
 const cases = [
   ['de 낱말 사이에서 나뉨', `Konto lö${S}schen?`, ['Konto ', 'löschen?'], false],
@@ -31,5 +31,29 @@ for (const [name, t, lines, exp] of cases) { const r = f(t, lines); if (r !== ex
   const ok = got === `Konto${S}ver${S}bin${S}dung trennen?`;
   if (!ok) bad++;
   console.log(ok ? '통과' : '실패', '낱말별 하이픈(차곡 Kontoverbindung만 남고 trennen?은 뺌)');
+}
+// 두 번째 꺾임(12-24 응원석 낮음): 하이픈을 켠 뒤 다른 낱말이 새로 꺾이면 그 낱말도 켠다.
+{
+  const t = `Konto${S}ver${S}bin${S}dung tren${S}nen?`;
+  const check = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) bad++; console.log(ok ? '통과' : '실패', name, ok ? '' : JSON.stringify(got)); };
+  // 1차: 하이픈 없이 그린 줄 → 첫 낱말(0번)만 꺾임
+  const w1 = words(t, ['Kontoverbin', 'dung trennen?']);
+  check('1차 판정: 첫 낱말만', w1, [0]);
+  // 2차: 첫 낱말 하이픈을 켠 줄(켠 하이픈 글자 U+00AD가 줄 글자에 섞여 와도 뗌)에서 둘째 낱말이 새로 꺾임
+  const w2 = next(t, [`Kontover${S}bin`, 'dung tren', 'nen?'], w1);
+  check('2차 판정: 새로 꺾인 둘째 낱말도 켬(합친 목록, 토막 순번 0·2)', w2, [0, 2]);
+  check('2차 결과로 그린 글', keep(t, w2), t);
+  // 3차: 더 꺾인 게 없으면 null
+  check('3차 판정: 새 꺾임 없음 → null', next(t, ['Kontoverbin', 'dung trennen?'], w2), null);
+  check('이미 켠 낱말만 또 꺾임 → null(무한 반복 없음)', next(t, ['Konto', 'verbindung trennen?'], [0, 2]), null);
+  check('켠 하이픈 글자(U+00AD)가 줄 글자에 섞여 와도 같은 판정', next(t, [`Konto${S}ver${S}bin`, `dung tren${S}`, 'nen?'], [0]), [0, 2]);
+  check('빈 줄·한 줄 → null', next(t, ['Kontoverbindung trennen?'], w1), null);
+  // 상한: 훅이 MAX_SHY_PASS(4)번까지만 — 원문에서 상수값 확인
+  const m = /export const MAX_SHY_PASS = (\d+)/.exec(src);
+  check('판정 횟수 상한 4', m && Number(m[1]), 4);
+  // 목록은 늘기만 → 낱말 수(2)를 넘는 반복 불가: 반복 시뮬레이션이 끝난다
+  let cur = [], n = 0; const all = [['Kontoverbin', 'dung trennen?'], ['Kontoverbin', 'dung tren', 'nen?']];
+  for (let i = 0; i < 10; i++) { const r = next(t, all[Math.min(i, 1)], cur); if (!r) break; cur = r; n++; }
+  check('반복 시뮬레이션이 낱말 수 안에서 끝남', n <= 2, true);
 }
 process.exit(bad);

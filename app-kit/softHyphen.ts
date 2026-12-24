@@ -12,6 +12,7 @@
 // 확인 창 제목처럼 큰 굵은 글자는 7자부터(물음표가 붙으면 8칸) — longWords(제목들, 7)(11-11 주량체커 AX5 fr 'Supprimer', 11-12 알롱 ru 'аккаунт?'). 확인 창은 AppDialog의 setDialogText(softHyphen)로 넣는다.
 // 좁은 칸에 여러 줄로 들고 글자 상한이 없는 글(설정 줄 제목·보조 글·확인 창 본문 — AX5 폭 약 7~9글자)은 8자부터 — longWords(그 글들, 8)
 //   (11-13 맵나이츠 fb91706 AX5 ru 'Вибраци/я'·'персонаже/й'). 한 줄 맞춤·상한 1.3 글자는 줄여 맞추므로 빼도 된다.
+// 조각 길이: 첫 조각 2자·끝 조각 3자 이상(’ 빼고 셈) — makeSoftHyphen이 앱 낱말에도 자동으로 맞춘다(fitBreaks, 12-24).
 // 음절 자리는 각 언어 사전 분철(Duden·RAE·Larousse·러시아어 음절 규칙)을 따른다. '-'로 적는다.
 
 /** 모든 앱 설정·법 문서 줄에 나오는 공통 낱말(앱 낱말은 앱에서 더함). */
@@ -21,38 +22,53 @@ export const COMMON_BREAKS: readonly string[] = [
   // es
   'Re-cor-da-to-rio', 'No-ti-fi-ca-cio-nes', 'In-for-ma-ción', 'Pri-va-ci-dad',
   // fr
-  'con-fi-den-tia-li-té', 'No-ti-fi-ca-tions', 'd’u-ti-li-sa-tion', 'Con-di-tions', 'Po-li-tique',
+  'con-fi-den-tia-lité', 'No-ti-fi-ca-tions', 'd’u-ti-li-sa-tion', 'Con-di-tions', 'Po-li-tique',
   // ru
   'кон-фи-ден-ци-аль-но-сти', 'ис-поль-зо-ва-ния', 'Уве-дом-ле-ния', 'На-по-ми-на-ние', 'Ли-цен-зии', 'кон-фі-ден-цій-но-сті',
   // 공용 업데이트 안내창(UpdatePrompt)·문서 보기(LegalDocView) 낱말 — 확인 창 제목 기준 8자부터(11-11 응원석 지적). 맥 애플 사전 분철(CFStringGetHyphenationLocationBeforeIndex), tr·id는 음절 규칙, 한 글자 조각은 붙임.
   // en·de·es·fr·it·pt·nl·sv
-  'Avail-able', 'Ak-tua-li-sie-re', 'ak-tua-li-sie-ren', 'Ak-tua-li-sie-ren', 'ver-füg-bar',
-  'Ac-tua-li-za', 'Ac-tua-li-za-ción', 'Ac-tua-li-zar', 'dis-po-ni-ble', 'con-ti-nuer', 'uti-li-ser',
-  'Ag-gior-na', 'Ag-gior-na-men-to', 'con-ti-nua-re', 'di-spo-ni-bi-le',
-  'Atua-li-za-ção', 'Atua-li-zar', 'Atua-li-ze', 'con-ti-nu-ar', 'dis-po-ní-vel',
-  'be-schik-baar', 'bij-wer-ken', 'Bij-wer-ken', 'ge-brui-ken', 'fort-sät-ta', 'Upp-da-te-ra', 'Upp-da-te-ring',
+  'Avail-able', 'Ak-tua-li-siere', 'ak-tua-li-sie-ren', 'Ak-tua-li-sie-ren', 'ver-füg-bar',
+  'Ac-tua-liza', 'Ac-tua-li-za-ción', 'Ac-tua-li-zar', 'dis-po-ni-ble', 'con-ti-nuer', 'uti-li-ser',
+  'Ag-giorna', 'Ag-gior-na-mento', 'con-ti-nuare', 'di-spo-ni-bile',
+  'Atua-li-za-ção', 'Atua-li-zar', 'Atua-lize', 'con-ti-nuar', 'dis-po-ní-vel',
+  'be-schik-baar', 'bij-wer-ken', 'Bij-wer-ken', 'ge-brui-ken', 'fort-sätta', 'Upp-da-tera', 'Upp-da-te-ring',
   // pl·cs
-  'Póź-niej', 'Poz-dě-ji', 'blij-ven', 'an-vän-da', 'ak-tu-ali-za-cja', 'Ak-tu-ali-zuj', 'apli-ka-cji', 'Do-stęp-na', 'ko-rzy-stać', 'Zak-tu-ali-zuj',
-  'ak-tua-li-za-ce', 'Ak-tua-li-zo-vat', 'Ak-tua-li-zuj-te', 'ap-li-ka-ci', 'dis-po-zi-ci', 'pou-ží-vat',
+  'Póź-niej', 'Poz-ději', 'blij-ven', 'an-vända', 'ak-tu-ali-za-cja', 'Ak-tu-ali-zuj', 'apli-ka-cji', 'Do-stępna', 'ko-rzy-stać', 'Zak-tu-ali-zuj',
+  'ak-tua-li-zace', 'Ak-tua-li-zo-vat', 'Ak-tua-li-zujte', 'ap-li-kaci', 'dis-po-zici', 'pou-ží-vat',
   // tr·id(음절 규칙)
-  'gün-cel-le', 'Gün-cel-le', 'Gün-cel-le-me', 'gün-cel-le-yin', 'Kul-lan-ma-ya',
-  'me-ma-kai', 'ap-li-ka-si', 'Pem-ba-ru-an', 'Per-ba-rui', 'se-ka-rang', 'ter-se-dia',
+  'gün-celle', 'Gün-celle', 'Gün-cel-leme', 'gün-cel-le-yin', 'Kul-lan-maya',
+  'me-ma-kai', 'ap-li-kasi', 'Pem-ba-ruan', 'Per-ba-rui', 'se-ka-rang', 'ter-se-dia',
   // ru·uk
-  'До-ступ-но', 'Об-но-ви-те', 'Об-но-вить', 'про-дол-жить', 'об-нов-ле-ние', 'при-ло-же-ни-ем', 'поль-зо-вать-ся',
-  'До-ступ-не', 'Оно-віть', 'Оно-ви-ти', 'Піз-ні-ше', 'онов-лен-ня', 'за-сто-сун-ком', 'ко-ри-сту-ва-ти-ся',
+  'До-ступно', 'Об-но-вите', 'Об-но-вить', 'про-дол-жить', 'об-нов-ле-ние', 'при-ло-же-нием', 'поль-зо-ваться',
+  'До-ступне', 'Оно-віть', 'Оно-вити', 'Піз-ніше', 'онов-лення', 'за-сто-сун-ком', 'ко-ри-сту-ва-тися',
   // 문서 보기 메일 복사 창 제목(11-13 '이메일 주소를 복사했어요'가 제목으로 — 한배 제보, 20개 언어 7자 이상 전부). 맥 애플 사전 분철, fr Adresse·tr·id는 음절 규칙
-  'ad-dress', 'Di-rec-ción', 'co-pia-da', 'En-de-re-ço', 'co-pi-ado', 'Adres-se', 'ko-piert', 'In-di-riz-zo', 'co-pia-to',
-  'mail-adres', 'ge-ko-pi-eerd', 'post-adres-sen', 'ko-pi-era-des', 'Sko-pio-wa-no', 'mai-lo-vá', 'zko-pí-ro-vá-na',
-  'kop-ya-lan-dı', 'di-sa-lin', 'ско-пи-ро-ван', 'еле-ктрон-ної', 'ско-пі-йо-ва-но',
+  'ad-dress', 'Di-rec-ción', 'co-piada', 'En-de-reço', 'co-pi-ado', 'Adresse', 'ko-piert', 'In-di-rizzo', 'co-piato',
+  'mail-adres', 'ge-ko-pi-eerd', 'post-adres-sen', 'ko-pi-era-des', 'Sko-pio-wano', 'mai-lová', 'zko-pí-ro-vána',
+  'kop-ya-landı', 'di-sa-lin', 'ско-пи-ро-ван', 'еле-ктрон-ної', 'ско-пі-йо-вано',
 ];
 
 const norm = (w: string) => w.replace(/'/g, '’'); // 곧은 따옴표(d'utilisation)도 같은 낱말로 본다
+
+/** 조각 길이 기준(12-24 — 차곡 38f2829·맵나이츠 0b0b31e7): 첫 조각 2자·끝 조각 3자 이상, ’는 빼고 셈. 큰 글씨에서 짧은 조각만 다음 줄로 넘어가는 꺾임('подключить-/ся')을 막는다. */
+export const MIN_HEAD = 2;
+export const MIN_TAIL = 3;
+const len = (c: string) => c.replace(/[’']/g, '').length;
+/** 하이픈('-')으로 조각 낸 낱말에서 짧은 첫·끝 조각을 이웃 조각에 붙여 돌려준다. 자리가 하나도 안 남으면 하이픈 없는 낱말이 된다(사전에는 그대로 있어 hasBreaks는 참). */
+export function fitBreaks(word: string): string {
+  const c = word.split('-');
+  while (c.length > 1 && len(c[c.length - 1]) < MIN_TAIL) { const t = c.pop()!; c[c.length - 1] += t; }
+  while (c.length > 1 && len(c[0]) < MIN_HEAD) { const h = c.shift()!; c[0] = h + c[0]; }
+  // 첫 조각을 붙이느라 끝 조각이 다시 짧아지는 일은 없다(붙이면 길어지기만 함) — 끝만 한 번 더 본다
+  while (c.length > 1 && len(c[c.length - 1]) < MIN_TAIL) { const t = c.pop()!; c[c.length - 1] += t; }
+  return c.join('-');
+}
 
 /** 앱 낱말을 더해 화면용 함수와 사전 확인 함수를 만든다. */
 export function makeSoftHyphen(appBreaks: readonly string[] = []) {
   // 낱말(따옴표 정규화) → 하이픈을 넣을 글자 위치. 값은 위치만 두고 화면 글자는 원래 낱말에 넣는다(곧은 따옴표 그대로 — 11-11 차곡 fr d'utilisation).
   const map = new Map<string, number[]>();
-  for (const w of [...COMMON_BREAKS, ...appBreaks]) {
+  for (const raw of [...COMMON_BREAKS, ...appBreaks]) {
+    const w = fitBreaks(raw); // 앱 낱말도 같은 기준(짧은 조각은 앞 조각에 붙임)
     const at: number[] = [];
     let n = 0;
     for (const ch of w) { if (ch === '-') at.push(n); else n += ch.length; }
