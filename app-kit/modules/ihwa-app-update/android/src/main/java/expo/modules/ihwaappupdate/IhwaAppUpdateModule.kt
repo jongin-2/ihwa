@@ -5,6 +5,7 @@ package expo.modules.ihwaappupdate
 
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
+import com.google.android.play.core.install.model.ActivityResult
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
 import expo.modules.kotlin.Promise
@@ -47,7 +48,7 @@ class IhwaAppUpdateModule : Module() {
             i.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)
           if (!ok) { promise.resolve(false); return@addOnSuccessListener }
           manager.startUpdateFlow(i, activity, AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build())
-            .addOnSuccessListener { promise.resolve(true) }
+            .addOnSuccessListener { code -> promise.resolve(code != ActivityResult.RESULT_IN_APP_UPDATE_FAILED) }
             .addOnFailureListener { promise.resolve(false) }
         }
         .addOnFailureListener { promise.resolve(false) }
