@@ -2,16 +2,15 @@
 // 앱 확인 창 — iOS 경고창(Alert.alert) 대신 앱 카드 모양을 화면 가운데에 띄운다.
 // 10-27 종인님(한배) "그만둘까요나 로그아웃 계정삭제도 자체 다이얼로그 디자인이 입혀져야지 어색하잖아", "하단이 아니라 화면 중간에 떠야지"
 //   → 같은 날 "모든 앱에 넓혀"(코어 질문 창). 원래 모양은 한배 impl/app/src/components/AppDialog.tsx.
-//  · 모양: 가운데 카드(좌우 24·모서리 28 continuous·최대 폭 400), 제목 17 Semibold(줄 22), 설명 15 보조색(줄 20), 단추 높이 44·모서리 22 continuous 알약(12-24 알롱 12-01 HIG 제안 적용 — 출처는 코어 큐 줄뿐, 애플 원문 수치 아님).
+//  · 모양: 가운데 카드(좌우 24·모서리 28·최대 폭 400), 제목 19 굵게, 설명 15 보조색, 단추 높이 50 알약.
 //    단추 둘은 가로로(회색 취소 + 강조색 실행, 지우기·그만두기는 빨강), 셋 이상은 세로로. 다크에선 카드에 가는 테두리.
 //    앱에 세로 쌓기 확인 카드가 이미 있으면 Host에 stack을 켠다 — 늘 세로, 위가 실행·아래가 취소(10-27 알롱 ConfirmCard B1과 같은 배치).
 //    빨강은 흰 글자 대비 4.5 이상(라이트 #D70015 5.4 · 다크 #D63A2F 4.7 — iOS 다크 빨강 #FF453A는 3.4라 쓰지 않음, 10-27 알롱).
 //    한국어는 단어 중간에서 꺾이지 않게 lineBreakStrategyIOS hangul-word(10-27 알롱 "완전/히").
-//    큰 글씨: 제목·설명은 줄이지 않고 글 칸만 스크롤(카드 최대 85%), 단추 글자는 1.5(11-13 주량체커 비평: 1.3이면 AX5에서 단추가 창에서 가장 작음 — 제목 상한과 같게)·한 줄 줄여 맞추기, 단추 높이 최소 44(12-24 HIG 제안, 전엔 50 — 11-11 공통안·10-30 주량체커 SET-43).
+//    큰 글씨: 제목·설명은 줄이지 않고 글 칸만 스크롤(카드 최대 85%), 단추 글자는 1.5(11-13 주량체커 비평: 1.3이면 AX5에서 단추가 창에서 가장 작음 — 제목 상한과 같게)·한 줄 줄여 맞추기, 단추 높이 최소 50(11-11 공통안, 10-30 주량체커 SET-43).
 //    제목은 상한 2.65, 가장 긴 낱말이 한 줄에 안 들면 그 제목만 상한을 낮춤(11-13 맵나이츠 AX5 "로그아웃할까/요?"). 제목 띠가 있으면 띠가 카드 맨 위에 붙는다.
 //    긴 낱말: 앱이 setDialogText(softHyphen)를 한 번 부르면 제목·설명·단추에 숨은 하이픈이 들어간다 — 공용 사본(LegalDocView·UpdatePrompt)이 여는 창에도(11-11 주량체커 AX5 fr 'Supprim/er').
 //    창 안에 입력 칸이 있으면 키보드 높이만큼 카드를 올린다(11-30 맵나이츠).
-//    창 위 층(aboveLayer, 12-24 응원석): 창이 열려 있는 동안 앱 토스트가 창 아래 깔려 안 보이는 문제 — Host에 aboveLayer를 주면 창(Modal) 안 맨 위에 그린다. 안 주면 동작이 전혀 안 바뀐다.
 //  · 바깥을 누르거나 뒤로 가기면 취소 단추(kind 'cancel')를 누른 것과 같다 — 취소 단추가 없거나 dismissable: false면 닫히지 않는다.
 //  · 창이 떠 있는 동안 새 요청은 줄을 서서 차례로 뜬다.
 //  · 층(10-27 알롱): 네이티브 시트(pageSheet·modal 화면)가 떠 있으면 앱 뿌리의 RN Modal은 "already presenting"으로 뜨지 않는다.
@@ -55,11 +54,7 @@ export type Look = {
   // 창은 네이티브 Modal이라 앱 루트에 둔 막기 화면이 그 아래로 깔린다. 뿌리 Host에 한 번 주면 시트 안 Host도 물려받는다.
   // 돌려준 것이 화면 전체를 덮으려면 스스로 absoluteFill이어야 한다. 안 주거나 null이면 지금과 같다.
   overlay?: () => ReactNode;
-  // aboveLayer: 창 위 층 — 창이 열려 있는 동안에도 보여야 하는 앱 토스트·배너 자리(12-24 응원석: 창은 네이티브 Modal이라 앱 루트의 토스트가 창 아래로 깔림).
-  // Modal 안 맨 위(overlay보다도 위)에 터치를 막지 않는 전체 화면 칸(box-none)으로 깔리므로 돌려준 것은 위치(top/bottom)만 잡으면 된다.
-  // 창이 안 떠 있으면 그려지지 않는다(그땐 앱 루트 토스트가 보임) — 같은 토스트를 둘 다 그리면 창이 열린 동안 두 벌이 겹치니 앱이 isDialogOpen()으로 한쪽만.
-  // 뿌리 Host에 한 번 주면 시트 안 Host도 물려받는다. 안 주거나 null이면 지금과 같다.
-  aboveLayer?: () => ReactNode;
+  // 앱 토스트처럼 터치를 막지 않을 것은 absoluteFill에 pointerEvents="box-none"을 준다. 창이 떠 있을 때만 그려지니 같은 토스트를 앱 루트와 둘 다 그리지 않는다(isDialogOpen()으로 한쪽만).
 };
 type Layer = { look: Look; cur: Req | null; give: (r: Req | null) => void; redraw: () => void };
 
@@ -74,10 +69,9 @@ function pump() {
   top.give(top.cur);
 }
 
-// 제목 큰 글씨 상한 — 상한 2배(규칙 ⑧, 12-07). 19pt가 AX5 약 3.1배면 '삭제할까요?'의 '?'가 혼자 떨어짐(11-13 차곡 1.0.6 재회귀) — 12-24부터 기준 글자 17(TITLE_PT).
+// 제목 큰 글씨 상한 — TextFit titleMul(19)과 같은 값, 상한 2배(규칙 ⑧, 12-07). 19pt가 AX5 약 3.1배면 '삭제할까요?'의 '?'가 혼자 떨어짐(11-13 차곡 1.0.6 재회귀).
 // AppDialog만 복사한 앱도 돌게 TextFit을 가져오지 않고 값을 둔다.
 const TITLE_MUL = 2;
-const TITLE_PT = 17; // 제목 글자 크기(12-24 HIG 제안, 전엔 19) — titleMul·본문 상한 비율의 기준
 // 한 낱말이 칸 폭을 넘으면 글자 단위로 꺾이므로(AX5 ko '로그아웃할까/요?', 11-13 맵나이츠) 그 제목만 상한을 낮춰 가장 긴 낱말이 한 줄에 들게 한다.
 // 낱말 폭은 글자 수로 어림(한글·한자·가나 1em, 그 밖 0.66em — 굵은 라틴·키릴 평균보다 넉넉히). 숨은 하이픈(U+00AD)·공백·하이픈에서 끊을 수 있으니 그 사이 조각으로 잰다.
 const WIDE = /[\u1100-\u11FF\u3040-\u30FF\u3130-\u318F\u4E00-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]/;
@@ -298,19 +292,19 @@ export function AppDialogHost(props: Look) {
   const cardW = Math.min(win.width - 48, 400) - (look.frame ? 4 : 0);
   const titleW = look.titleBand ? cardW - 64 : cardW - 56;
   const titleText = shown(cur.title);
-  const bandSize = StyleSheet.flatten(look.titleBand?.textStyle)?.fontSize ?? 19; // 제목 띠 기본 글자는 그대로 19 굵게(12-24 HIG 제안은 띠 없는 창만 — 띠는 맵나이츠 장식 창)
-  const mul = titleMul(titleText, look.titleBand ? bandSize : TITLE_PT, titleW);
+  const bandSize = StyleSheet.flatten(look.titleBand?.textStyle)?.fontSize ?? 19;
+  const mul = titleMul(titleText, look.titleBand ? bandSize : 19, titleW);
   // 하이픈은 실제 줄 나눔을 본 뒤에만(useShyTitle) — 창마다 기억해 이전 창 판정이 남지 않게(moreFor와 같은 방식)
   const titleDraw = shyTitle.text;
   const onTitleLayout = shyTitle.onTextLayout;
   // 본문은 줄이지 않되 제목보다 커지지 않게 — 긴 낱말 때문에 제목 상한이 낮아지면 회색 본문이 제목보다 커져 위계가 뒤집혔다(11-13 차곡 AX5 ru).
   // 애플 경고창의 제목(headline)·본문(footnote) AX5 크기 비 0.83을 지킨다.
-  const msgMul = Math.min(2, Math.max(1, (0.83 * (look.titleBand ? bandSize : TITLE_PT) * mul) / 15));
+  const msgMul = Math.min(2, Math.max(1, (0.83 * (look.titleBand ? bandSize : 19) * mul) / 15));
   const innerR = Math.max(0, (look.radius ?? 28) - (look.frame ? 2 : 0));
   // 글이 칸보다 길면 열릴 때 스크롤 표시를 한 번 보여 준다 — 잘린 게 아니라 밀면 읽힌다는 표시(애플 flashScrollIndicators 권장, 11-13 맵나이츠 AX5 ru 본문 6줄째에서 끊겨 보임).
   const edge = () => { const b = box.current; if (b.of !== cur) { b.of = cur; b.y = 0; } const m = b.h > 0 && b.c > b.h + 1 && b.y + b.h < b.c - 1; setMoreFor(m ? cur : null); };
   // 띠는 본문 한 줄 높이의 0.8배 — 20pt 고정이면 큰 글씨에서 줄 사이 빈칸만 덮어 '더 있다'가 안 보였다(11-13 응원석 ru AX5, 다음 줄이 경계 밖에 딱 걸릴 때). 마지막 보이는 줄이 흐려져 줄 위치와 상관없이 보인다.
-  const fadeH = Math.max(20, Math.round(20 * Math.min(Math.max(win.fontScale || 1, 1), msgMul) * 0.8));
+  const fadeH = Math.max(20, Math.round(22 * Math.min(Math.max(win.fontScale || 1, 1), msgMul) * 0.8));
   const flash = () => { const b = box.current; if (b.flashed !== cur && b.h > 0 && b.c > b.h + 1) { b.flashed = cur; setTimeout(() => scroll.current?.flashScrollIndicators(), 250); } };
   if (stack) order.sort((x, y) => Number(x.b.kind === 'cancel') - Number(y.b.kind === 'cancel'));
   return (
@@ -333,7 +327,7 @@ export function AppDialogHost(props: Look) {
                   <Text style={[st.title, st.bandTitle, { color: look.titleBand.text }, look.titleBand.textStyle]} accessibilityRole="header" accessibilityLabel={spoken(titleText)} lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={mul} onTextLayout={onTitleLayout}>{titleDraw}</Text>
                 </View>
               ) : (
-                <Text style={[st.title, { color: c.text }, st.titleLh]} accessibilityRole="header" accessibilityLabel={spoken(titleText)} lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={mul} onTextLayout={onTitleLayout}>{titleDraw}</Text>
+                <Text style={[st.title, { color: c.text }]} accessibilityRole="header" accessibilityLabel={spoken(titleText)} lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={mul} onTextLayout={onTitleLayout}>{titleDraw}</Text>
               )}
               {!!cur.msg && <Text style={[st.msg, { color: c.sub }]} accessibilityLabel={spoken(shown(cur.msg))} lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={msgMul}>{shown(cur.msg)}</Text>}
               {cur.body != null && <View style={st.extra}>{cur.body}</View>}
@@ -361,14 +355,13 @@ export function AppDialogHost(props: Look) {
         </Pressable>
       </Pressable>
       {look.overlay?.()}
-      {look.aboveLayer && <View pointerEvents="box-none" style={st.fill}>{look.aboveLayer()}</View>}
     </Modal>
   );
 }
 
 const st = StyleSheet.create({
   scrim: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 24, backgroundColor: 'rgba(0,0,0,0.4)' },
-  card: { width: '100%', maxWidth: 400, maxHeight: '85%', borderRadius: 28, borderCurve: 'continuous', paddingTop: 24, paddingHorizontal: 20, paddingBottom: 20, shadowColor: '#000', shadowOpacity: 0.28, shadowRadius: 20, shadowOffset: { width: 0, height: 8 } },
+  card: { width: '100%', maxWidth: 400, maxHeight: '85%', borderRadius: 28, paddingTop: 24, paddingHorizontal: 20, paddingBottom: 20, shadowColor: '#000', shadowOpacity: 0.28, shadowRadius: 20, shadowOffset: { width: 0, height: 8 } },
   // 테두리만큼 안쪽 여백을 줄여 글 칸 폭을 라이트와 같게 — 1px쯤 좁아 ru 제목이 다크에서만 하이픈 셋으로 꺾였다(11-13 한배)
   cardDark: { borderWidth: StyleSheet.hairlineWidth * 2, borderColor: 'rgba(255,255,255,0.12)', paddingHorizontal: 20 - StyleSheet.hairlineWidth * 2 }, // 다크에선 카드가 배경과 붙어 테두리
   body: { flexGrow: 0, flexShrink: 1 },
@@ -377,12 +370,11 @@ const st = StyleSheet.create({
   extra: { marginTop: 12 },
   bodyWide: { marginHorizontal: -20 },
   bodyInWide: { paddingHorizontal: 20 },
-  title: { fontSize: TITLE_PT, fontWeight: '600', textAlign: 'center', paddingHorizontal: 8 },
-  titleLh: { lineHeight: 22 }, // 제목 띠(bandTitle)는 줄 높이를 고정하지 않으므로 띠 없는 제목에만
-  msg: { fontSize: 15, lineHeight: 20, textAlign: 'center', marginTop: 8, paddingHorizontal: 8 },
+  title: { fontSize: 19, fontWeight: '700', textAlign: 'center', paddingHorizontal: 8 },
+  msg: { fontSize: 15, lineHeight: 22, textAlign: 'center', marginTop: 8, paddingHorizontal: 8 },
   row: { flexDirection: 'row', gap: 10, marginTop: 20 },
   stack: { flexDirection: 'column' },
-  btn: { minHeight: 44, borderRadius: 22, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
+  btn: { minHeight: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   btnFlex: { flex: 1 },
   btnTextAx: { textAlign: 'center', paddingVertical: 10 },
   btnText: { fontSize: 17 },
@@ -391,6 +383,6 @@ const st = StyleSheet.create({
   ornH: { position: 'absolute', width: 14, height: 2 },
   ornV: { position: 'absolute', width: 2, height: 14 },
   band: { marginHorizontal: -20, paddingVertical: 9, paddingHorizontal: 32, borderTopWidth: 1, borderBottomWidth: 1, overflow: 'hidden', justifyContent: 'center' },
-  bandTitle: { paddingHorizontal: 0, fontSize: 19, fontWeight: '700' }, // 줄 높이 고정 금지 — 24 고정이면 AX5에서 띠 글자 위아래가 잘렸다(11-30 맵나이츠), 띠 없는 제목처럼 글자 크기를 따라감
+  bandTitle: { paddingHorizontal: 0 }, // 줄 높이 고정 금지 — 24 고정이면 AX5에서 띠 글자 위아래가 잘렸다(11-30 맵나이츠), 띠 없는 제목처럼 글자 크기를 따라감
   diamond: { position: 'absolute', top: '50%', marginTop: -3.5, width: 7, height: 7, transform: [{ rotate: '45deg' }] },
 });
