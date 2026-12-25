@@ -34,7 +34,8 @@
 | 계정 식별자·알롱 번호·연결한 기기의 무작위 번호 | 계정 | 계정 삭제 요청 뒤 14일 |
 | 게임 데이터(알롱과 이름·가방·날짜별 걸음 수·도감·처음 가 본 장소 종류 등 — 생일·좌표·지나간 칸은 빼고) | 게임 진행 저장 | 계정 삭제 요청 뒤 14일 |
 | 주간 순위(알롱 이름·알롱 번호 뒤 4자리·알롱 모습·이번 주 걸음·이긴 달롱·친밀도 합계·놀이 점수) | 다른 이용자에게 순위 공개 | 2주 동안 새로 쓰이지 않으면 자동 삭제(놀이 점수가 있으면 45일), 계정 삭제 때 바로 |
-| 이메일(Apple '이메일 가리기'면 대체 주소)·Google 계정 이름과 프로필 사진(Google로 연결했을 때 로그인 서비스가 함께 남김, 앱은 쓰지 않음)·만 14세 이상 여부 | 계정 연결 | 계정 삭제 요청 뒤 14일 |
+| 신고된 알롱 이름(신고 시각, 신고한 사람과 신고된 알롱의 순위용 번호) | 신고 검토 | 신고한 날부터 90일 |
+| 이메일(Apple '이메일 가리기'면 대체 주소)·Google 계정 이름·사진(Google 연결 때 로그인 서비스가 함께 남김, 앱은 쓰지 않음)·만 14세 이상 여부 | 계정 연결 | 계정 삭제 요청 뒤 14일 |
 
 - 생일은 만 14세 이상 확인과 나이대 통계에 쓰고 기기에만 저장합니다. 통계에는 나이대(6구간)만 보냅니다.
 - 다른 기기에서 같은 계정을 연결하면 원래 기기의 연결이 해제되고, 그 기기의 알롱 기록도 지워집니다(서버 기록은 남음).
@@ -115,10 +116,10 @@
 | Google 지도(Google Maps SDK) — 지도 | 알롱(Android) | 보고 있는 지도 범위와 현재 위치, 기기 정보 |
 | Apple 날씨(WeatherKit) — 탐험·홈·전투 화면의 날씨 | 알롱(iOS) | 약 1km 단위로 반올림한 위치 |
 | 노르웨이 기상청(MET Norway) — 탐험·홈·전투 화면의 날씨, 운영자 서버를 거쳐 조회 | 알롱(Android) | 약 1km 단위로 반올림한 위치(운영자 서버는 저장하지 않고 그대로 넘김, 기상청에는 운영자 서버의 접속 정보만 감) |
-| 운영자 서버(Cloudflare) — 점수·일정·순위, 노선·열차·말풍선·순위, 게임 저장·순위·주변 장소·날씨 중계 | 응원석·한배·알롱 | 접속 정보(알롱 Android는 지역 칸 번호(한 칸 약 1~2km)·약 1km 단위 위치도, 저장하지 않음) | <!-- 전체만 -->
+| 운영자 서버(Cloudflare) — 점수·일정·순위, 노선·열차·말풍선·순위, 게임 저장·순위·주변 장소·날씨 중계 | 응원석·한배·알롱 | 접속 정보(알롱 Android는 지역 칸 번호(약 1~2km)·약 1km 단위 위치도, 저장하지 않음) | <!-- 전체만 -->
 | 운영자 서버(Cloudflare) — 점수·일정·순위 | 응원석 | 접속 정보 | <!-- 앱만 cheerseat -->
 | 운영자 서버(Cloudflare) — 노선·열차·말풍선·순위 | 한배 | 접속 정보 | <!-- 앱만 sameboat -->
-| 운영자 서버(Cloudflare) — 게임 저장·순위, 주변 장소 자료(Android), 날씨 중계(Android), Apple 로그인 되돌아오기(Android) | 알롱 | 접속 정보, 주변 장소 자료를 받을 때 그 지역 칸 번호(한 칸 약 1~2km), 날씨는 약 1km 단위 위치(저장하지 않음) | <!-- 앱만 allong -->
+| 운영자 서버(Cloudflare) — 게임 저장·순위, 주변 장소 자료(Android), 날씨 중계(Android), Apple 로그인 되돌아오기(Android) | 알롱 | 접속 정보, 주변 장소 자료를 받을 때 그 지역 칸 번호(약 1~2km), 날씨는 약 1km 단위 위치(저장하지 않음) | <!-- 앱만 allong -->
 | 언론사 웹사이트 — 뉴스 사진·원문 | 응원석 | 접속 정보 |
 | Apple 푸시 알림 서비스(APNs) — 잠금 화면·위젯 점수, 응원팀 소식 알림 | 응원석 | 1절의 토큰 |
 | Apple App Attest — 앱 변조 확인 | 차곡·응원석·알롱·한배 | 앱 확인 값 |
@@ -139,7 +140,7 @@
 | 차곡 | 카메라·사진 보관함 | 사진으로 기록 인식(꺼도 직접 입력 가능) |
 | 차곡 | 사진 보관함에 추가 | 통장 사본·리포트 이미지를 저장할 때만(사진을 읽지 않음) |
 | 차곡 | 알림 | 기록하지 않은 날 저녁 한 번(기기 안에서 예약) |
-| 알롱 | 위치(사용하는 동안, 고르면 항상) | 탐험과 걸음 세기(끄면 둘 다 못 씀) |
+| 알롱 | 위치(사용하는 동안, '앱을 닫아도 함께 걷기'를 켜고 '항상 허용'하면 앱을 닫은 동안에도) | 걸음 세기와 근처 알림(앱을 닫은 동안에도), 근처 찾기, 탐험, 날씨, 전투 중 빠른 이동 확인(위치를 끄면 걸음은 앱을 켠 동안만 세고 나머지는 못 씀, '항상 허용'만 끄면 앱을 닫은 동안의 걸음과 근처 알림만 멈춤) |
 | 알롱 | 동작 및 피트니스(iPhone)·Health Connect 걸음 읽기(Android) | 걸음 세기(끄면 위치로 셈, 걸음 수만 읽고 쓰지 않음) |
 | 알롱 | 알림 | 알림 보내기 |
 | 알롱 | 사진 보관함에 추가(iPhone) | 방 사진을 '이미지 저장'할 때만(사진을 읽지 않음) |
@@ -212,7 +213,7 @@ ihwa.app은 GitHub Pages(GitHub, Inc., 미국)에서 제공되며, 방문 통계
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-최종 수정일: 2026-12-23
+최종 수정일: 2026-12-25
 
 ---
 
@@ -248,7 +249,8 @@ Apart from what the tables below list, what you enter in an app is stored on you
 | Account identifier, Allong number and a random number for the connected device | Account | 14 days after you request account deletion |
 | Game data (your Allong and its name, bag, daily step counts, collection book, kinds of places first visited and so on — never your date of birth, coordinates or the map cells you passed) | Saving game progress | 14 days after you request account deletion |
 | Weekly rankings (Allong name, last 4 characters of the Allong number, Allong appearance, this week's steps, Dallongs defeated, friendship totals and play scores) | Showing rankings to other users | Deleted automatically if not updated for two weeks (45 days if there are play scores), and right away when you delete your account |
-| Email (a relay address if you use Apple's Hide My Email), your Google account name and profile photo (kept by the sign-in service when you connect with Google; the app does not use them) and whether you are 14 or older | Account connection | 14 days after you request account deletion |
+| Reported Allong names (time of the report and the ranking IDs of the reporter and the reported Allong) | Reviewing reports | 90 days after the report |
+| Email (a relay address if you use Apple's Hide My Email), your Google account name and photo (kept by the sign-in service when you connect with Google; not used by the app) and whether you are 14 or older | Account connection | 14 days after you request account deletion |
 
 - Your date of birth is used for the age check and age-group statistics and is stored on your device only. Statistics receive only an age group (one of six).
 - Connecting the same account on another device disconnects the original device and deletes the Allong records on it (the server records stay).
@@ -329,10 +331,10 @@ When an app makes a request to the external services below, connection details s
 | Google Maps (Google Maps SDK) — map | Allong (Android) | The map area you are viewing, your current location and device information |
 | Apple Weather (WeatherKit) — weather on the Explore, Home and battle screens | Allong (iOS) | Location rounded to about 1 km |
 | Norwegian Meteorological Institute (MET Norway) — weather on the Explore, Home and battle screens, looked up through the operator's server | Allong (Android) | Location rounded to about 1 km (the operator's server passes it on without storing it; MET Norway sees only the operator's server, not your connection details) |
-| Operator's server (Cloudflare) — scores, schedules and standings; lines, trains, bubbles and rankings; game saves and rankings, nearby places and weather relay | CheerSeat, SameBoat, Allong | Connection details (for Allong on Android, also a map-area cell number (each cell about 1–2 km across) and location rounded to about 1 km, not stored) | <!-- 전체만 -->
+| Operator's server (Cloudflare) — scores, schedules and standings; lines, trains, bubbles and rankings; game saves and rankings, nearby places and weather relay | CheerSeat, SameBoat, Allong | Connection details (for Allong on Android, also a map-area cell number (about 1–2 km across) and location rounded to about 1 km, not stored) | <!-- 전체만 -->
 | Operator's server (Cloudflare) — scores, schedules and standings | CheerSeat | Connection details | <!-- 앱만 cheerseat -->
 | Operator's server (Cloudflare) — lines, trains, bubbles and rankings | SameBoat | Connection details | <!-- 앱만 sameboat -->
-| Operator's server (Cloudflare) — game saves and rankings; nearby-place data, weather relay and the Sign in with Apple return page (Android) | Allong | Connection details; the map-area cell number (each cell about 1–2 km across) when nearby-place data is downloaded; location rounded to about 1 km for weather (not stored) | <!-- 앱만 allong -->
+| Operator's server (Cloudflare) — game saves and rankings; nearby-place data, weather relay and the Sign in with Apple return page (Android) | Allong | Connection details; the map-area cell number (about 1–2 km across) when nearby-place data is downloaded; location rounded to about 1 km for weather (not stored) | <!-- 앱만 allong -->
 | News publishers' websites — news photos and articles | CheerSeat | Connection details |
 | Apple Push Notification service (APNs) — Lock Screen and widget scores, Team News Alerts | CheerSeat | The tokens in section 1 |
 | Apple App Attest — app integrity check | Chagok, CheerSeat, Allong, SameBoat | Integrity check data |
@@ -353,7 +355,7 @@ You can turn any permission off anytime in your device settings, and the app's c
 | Chagok | Camera and photo library | Recognizing records from photos (you can still enter them by hand) |
 | Chagok | Add to Photos | Only when you save a passbook copy or report image (the app never reads your photos) |
 | Chagok | Notifications | One reminder in the evening on days you haven't logged (scheduled on the device) |
-| Allong | Location (while using, or always if you choose) | Exploring and counting steps (neither works without it) |
+| Allong | Location (while using; also while the app is closed if you turn on 'Walk Together When Closed' and allow location always) | Counting steps and nearby alerts (also while the app is closed), finding things nearby, exploring, weather, and checking for fast movement during battles (without location, steps are counted only while the app is open and the rest is unavailable; without 'always', only steps and nearby alerts while the app is closed stop) |
 | Allong | Motion & Fitness (iPhone), Health Connect step reading (Android) | Counting steps (if off, location is used instead; steps are only read, never written) |
 | Allong | Notifications | Sending alerts |
 | Allong | Add to Photos (iPhone) | Only when you save a room photo with Save Image (the app never reads your photos) |
@@ -361,8 +363,8 @@ You can turn any permission off anytime in your device settings, and the app's c
 | SameBoat | Location (while using; on iPhone, also in the background if you turn on Line Battle alerts and choose Always) | Checking you're on the line you picked, suggesting nearby lines, and alerting you near a station during a round (you can still enter a line without it) |
 | SameBoat | Notifications | Only when you turn on Line Battle alerts in Settings (created on the device) |
 
-Location is used on your device and never stored (for Allong, only daily and weekly step totals are stored in game data and rankings). Location leaves your device only for the map, weather and nearby-place lookups in section 3; when Allong on Android looks up weather and nearby places through the operator's server, it sends only a location rounded to about 1 km and a map-area cell number (each cell about 1–2 km across), which the server does not store. <!-- 전체만 -->
-Location is used on your device and never stored (only daily and weekly step totals are stored in game data and rankings). Location leaves your device only for the map, weather and nearby-place lookups in section 3; when the app on Android looks up weather and nearby places through the operator's server, it sends only a location rounded to about 1 km and a map-area cell number (each cell about 1–2 km across), which the server does not store. <!-- 앱만 allong -->
+Location is used on your device and never stored (for Allong, only daily and weekly step totals are stored in game data and rankings). Location leaves your device only for the map, weather and nearby-place lookups in section 3; when Allong on Android looks up weather and nearby places through the operator's server, it sends only a location rounded to about 1 km and a map-area cell number (about 1–2 km across), which the server does not store. <!-- 전체만 -->
+Location is used on your device and never stored (only daily and weekly step totals are stored in game data and rankings). Location leaves your device only for the map, weather and nearby-place lookups in section 3; when the app on Android looks up weather and nearby places through the operator's server, it sends only a location rounded to about 1 km and a map-area cell number (about 1–2 km across), which the server does not store. <!-- 앱만 allong -->
 Location is used on your device only and never sent to the operator's servers. <!-- 앱만 sameboat -->
 
 ### 5. Your rights and how to use them
@@ -426,4 +428,4 @@ Any change to this policy is published on this page right away, except that chan
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-Last updated: 2026-12-23
+Last updated: 2026-12-25

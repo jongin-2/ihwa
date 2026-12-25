@@ -97,7 +97,7 @@
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-최종 수정일: 2026-12-23
+최종 수정일: 2026-12-25
 
 ---
 
@@ -196,4 +196,4 @@ These terms are governed by the laws of the Republic of Korea. If a dispute aris
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-Last updated: 2026-12-23
+Last updated: 2026-12-25
