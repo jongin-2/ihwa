@@ -42,7 +42,7 @@
 | 언어 | 제목 | 본문 |
 |---|---|---|
 | ko | 연결을 해제할까요? | 기록은 이 기기에만 남고 계정은 지워요. 다시 로그인이 필요해요. |
-| en | Disconnect your account? | Your records stay only on this device and your account is deleted. You'll need to sign in again. |
+| en | Disconnect your account? | Your records stay only on this device and your account is deleted. You’ll need to sign in again. |
 
 다른 언어는 주량체커 저장소 strings.ts·i18n/*.ts의 disconnectBody가 원본이다(차곡·알롱은 그 낱말을 따름). '폰'이 아니라 '기기'로 쓴다(10-20 종인님 — 알롱 계정 불러오기를 '이 기기'로 통일한 뒤 세 앱 모두, 같은 앱의 다른 안내(계정 충돌 등)도 같이): de Gerät, es·it·pt dispositivo, fr appareil, ja デバイス, zh-Hans 设备, zh-Hant 裝置, ru устройство, tr cihaz, id perangkat, vi thiết bị(알롱 cc5d84f 기준). 연결 전 줄도 '기기를 바꿔도'로 맞췄다(같은 날 종인님 "폰이 아닌 태블릿 등에서도 동작할 수 있으니 기기로 맞추는거야" — 앱 화면 문구는 '폰' 대신 '기기'). 스토어 설명의 '폰을 바꿔도'는 마케팅 문구라 이 표 밖(각 앱 출시 정보 확인 때 따로). 연결 전 줄의 nl·pl·sv·th·cs·uk 6개 언어는 주량체커 번역(10-17 추가).
 
@@ -212,7 +212,7 @@ nl·pl·sv·th·cs·uk는 주량체커 1.4.7(11-07, 327e1c1)이 옮김 — sv는
 | 언어 | 문구 |
 |---|---|
 | ko | 알롱과 기록이 14일 뒤(${d}) 완전히 지워져요. 이 기기의 알롱은 바로 지워져요. 되돌릴 수 없어요. |
-| en | Your Allong and records will be permanently deleted in 14 days (${d}). The Allong on this device is erased right away. This can't be undone. |
+| en | Your Allong and records will be permanently deleted in 14 days (${d}). The Allong on this device is erased right away. This can’t be undone. |
 | de | Dein Allong und deine Einträge werden in 14 Tagen (${d}) endgültig gelöscht. Das Allong auf diesem Gerät wird sofort gelöscht. Das lässt sich nicht rückgängig machen. |
 | es | Tu Allong y tus registros se eliminarán definitivamente en 14 días (${d}). El Allong de este dispositivo se elimina al instante. No se puede deshacer. |
 | fr | Votre Allong et vos données seront définitivement supprimés dans 14 jours (${d}). L’Allong de cet appareil est supprimé immédiatement. Cette action est irréversible. |
@@ -529,7 +529,7 @@ Google 로그인 단추(11-21 종인님 — 알롱·한배·맵나이츠 공통,
 | ja | もう一度サインインすると、このAllongを呼び戻せます。 |
 | pt | Entre de novo para recuperar este Allong. |
 | ru | Войдите снова, чтобы вернуть этого Allong. |
-| tr | Bu Allong'u geri getirmek için yeniden giriş yapın. |
+| tr | Bu Allong’u geri getirmek için yeniden giriş yapın. |
 | vi | Đăng nhập lại để lấy lại Allong này. |
 | zhHans | 重新登录即可找回这个 Allong。 |
 | zhHant | 重新登入即可找回這個 Allong。 |
@@ -606,7 +606,7 @@ Google 로그인 단추(11-21 종인님 — 알롱·한배·맵나이츠 공통,
 | 언어 | 문구 |
 |---|---|
 | ko | 캐릭터와 가방이 14일 뒤(${d}) 완전히 지워져요. 이 기기의 기록은 바로 지워져요. 되돌릴 수 없어요. |
-| en | Your characters and bag will be permanently deleted in 14 days (${d}). Records on this device are erased right away. This can't be undone. |
+| en | Your characters and bag will be permanently deleted in 14 days (${d}). Records on this device are erased right away. This can’t be undone. |
 | de | Deine Charaktere und deine Tasche werden in 14 Tagen (${d}) endgültig gelöscht. Die Einträge auf diesem Gerät werden sofort gelöscht. Das lässt sich nicht rückgängig machen. |
 | es | Tus personajes y tu bolsa se eliminarán definitivamente en 14 días (${d}). Los registros de este dispositivo se eliminan al instante. No se puede deshacer. |
 | fr | Vos personnages et votre sac seront définitivement supprimés dans 14 jours (${d}). Les données de cet appareil sont supprimées immédiatement. Cette action est irréversible. |

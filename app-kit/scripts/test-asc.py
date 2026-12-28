@@ -68,5 +68,45 @@ fail += not ok_body
 ok_path = asc.bad_path('/v1/apps/1 1.4.8/x') and asc.bad_path('/v1/a\tb') and not asc.bad_path('/v1/apps/1/appStoreVersions?filter[versionString]=1.4.8')
 print(('통과' if ok_path else '실패'), '주소: 공백·제어 문자 막고 정상 주소는 통과')
 fail += not ok_path
+
+# 심사 제출 문지기(12-24)
+import json  # noqa: E402
+from types import SimpleNamespace as R  # noqa: E402
+SUB = '/v1/reviewSubmissions/abc'
+yes = b'{"data":{"attributes":{"submitted":true}}}'
+
+
+def got(bundle, ver):
+    return lambda p: (0, json.dumps({'included': [{'type': 'apps', 'attributes': {'bundleId': bundle}},
+                                                  {'type': 'appStoreVersions', 'attributes': {'versionString': ver}}]}))
+
+
+ran = []
+
+
+def runner(code):
+    """code: 모든 검사의 종료 코드, 또는 {검사 파일 이름: 종료 코드}."""
+    def run(checker, a, v):
+        ran.append((a, v))
+        name = checker.rsplit('/', 1)[-1]
+        return R(returncode=code if isinstance(code, int) else code.get(name, 0), stdout='이유', stderr='')
+    return run
+
+
+gate = [
+    ('제출 호출만 가림', asc.is_submit('PATCH', SUB, yes) and not asc.is_submit('PATCH', SUB, b'{"data":{"attributes":{"canceled":true}}}')
+     and not asc.is_submit('POST', '/v1/reviewSubmissions', yes) and not asc.is_submit('PATCH', '/v1/reviewSubmissionItems/a', yes)
+     and not asc.is_submit('PATCH', SUB, None) and not asc.is_submit('PATCH', SUB, b'x')),
+    ('대조 통과면 보냄', asc.submit_block(SUB, got('com.ihwa.sameboat', '1.2.6'), runner(0)) is None and ran[-1] == ('sameboat', '1.2.6')),
+    ('대조 실패면 막음', asc.submit_block(SUB, got('com.ihwa.sameboat', '1.2.6'), runner(1)) == '이유\n이유'),
+    ('법률 점검만 실패해도 막음', asc.submit_block(SUB, got('com.ihwa.sameboat', '1.2.6'), runner({'check-legal.py': 1})) == '이유'),
+    ('말씀 대조만 실패해도 막음', asc.submit_block(SUB, got('com.ihwa.sameboat', '1.2.6'), runner({'check-user-words.py': 1})) == '이유'),
+    ('검사 파일이 실제로 있음', all(asc.os.path.exists(c) for c in asc.CHECKERS)),
+    ('QA 앱은 안 봄', asc.submit_block(SUB, got('com.ihwa.sameboat.qa', '1.2.6'), runner(1)) is None),
+    ('조회 실패·앱 모름이면 막음', bool(asc.submit_block(SUB, lambda p: (1, 'HTTP 500'), runner(0))) and bool(asc.submit_block(SUB, got('com.x.y', '1.0.0'), runner(0)))),
+]
+for name, good in gate:
+    print('통과' if good else '실패', '제출 문지기:', name)
+    fail += not good
 print('실패', fail, '건')
 sys.exit(1 if fail else 0)

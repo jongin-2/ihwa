@@ -166,6 +166,7 @@ export default function LegalDocView({ doc, lang, app, tint, onClose, navigation
           originWhitelist={['*']}
           onShouldStartLoadWithRequest={(req) => {
             if (req.url === LEGAL_SITE || req.url.startsWith(LEGAL_SITE + '/') || req.url === 'about:blank') return true; // '/'까지 봐야 ihwa-다른저장소가 안 열림(10-16 차곡 보안 점검)
+            if (!/^(https?:|mailto:)/i.test(req.url)) return false; // 웹·메일 주소만 밖으로 연다(12-24 알롱 안드로이드 보안 점검)
             Linking.openURL(req.url).catch(() => {
               if (req.url.startsWith('mailto:')) {
                 const raw = req.url.slice('mailto:'.length).split('?')[0];
