@@ -28,7 +28,7 @@ export const COMMON_BREAKS: readonly string[] = [
   // 공용 업데이트 안내창(UpdatePrompt)·문서 보기(LegalDocView) 낱말 — 확인 창 제목 기준 8자부터(11-11 응원석 지적). 맥 애플 사전 분철(CFStringGetHyphenationLocationBeforeIndex), tr·id는 음절 규칙, 한 글자 조각은 붙임.
   // en·de·es·fr·it·pt·nl·sv
   'Avail-able', 'Ak-tua-li-siere', 'ak-tua-li-sie-ren', 'Ak-tua-li-sie-ren', 'ver-füg-bar',
-  'Ac-tua-liza', 'Ac-tua-li-za-ción', 'Ac-tua-li-zar', 'dis-po-ni-ble', 'con-ti-nuer', 'uti-li-ser',
+  'Ac-tua-liza', 'Ac-tua-li-za-ción', 'Ac-tua-li-zar', 'dis-po-ni-ble', 'con-ti-nuer', 'uti-li-ser', 'né-ces-saire',
   'Ag-giorna', 'Ag-gior-na-mento', 'con-ti-nuare', 'di-spo-ni-bile',
   'Atua-li-za-ção', 'Atua-li-zar', 'Atua-lize', 'con-ti-nuar', 'dis-po-ní-vel',
   'be-schik-baar', 'bij-wer-ken', 'Bij-wer-ken', 'ge-brui-ken', 'fort-sätta', 'Upp-da-tera', 'Upp-da-te-ring',
@@ -36,7 +36,7 @@ export const COMMON_BREAKS: readonly string[] = [
   'Póź-niej', 'Poz-ději', 'blij-ven', 'an-vända', 'ak-tu-ali-za-cja', 'Ak-tu-ali-zuj', 'apli-ka-cji', 'Do-stępna', 'ko-rzy-stać', 'Zak-tu-ali-zuj',
   'ak-tua-li-zace', 'Ak-tua-li-zo-vat', 'Ak-tua-li-zujte', 'ap-li-kaci', 'dis-po-zici', 'pou-ží-vat',
   // tr·id(음절 규칙)
-  'gün-celle', 'Gün-celle', 'Gün-cel-leme', 'gün-cel-le-yin', 'Kul-lan-maya',
+  'gün-celle', 'Gün-celle', 'Gün-cel-leme', 'gün-cel-leme', 'gün-cel-le-yin', 'Kul-lan-maya',
   'me-ma-kai', 'ap-li-kasi', 'Pem-ba-ruan', 'Per-ba-rui', 'se-ka-rang', 'ter-se-dia',
   // ru·uk
   'До-ступно', 'Об-но-вите', 'Об-но-вить', 'про-дол-жить', 'об-нов-ле-ние', 'при-ло-же-нием', 'поль-зо-ваться',
