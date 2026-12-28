@@ -36,7 +36,7 @@ export const COMMON_BREAKS: readonly string[] = [
   'Póź-niej', 'Poz-ději', 'blij-ven', 'an-vända', 'ak-tu-ali-za-cja', 'Ak-tu-ali-zuj', 'apli-ka-cji', 'Do-stępna', 'ko-rzy-stać', 'Zak-tu-ali-zuj',
   'ak-tua-li-zace', 'Ak-tua-li-zo-vat', 'Ak-tua-li-zujte', 'ap-li-kaci', 'dis-po-zici', 'pou-ží-vat',
   // tr·id(음절 규칙)
-  'gün-celle', 'Gün-celle', 'Gün-cel-leme', 'gün-cel-leme', 'gün-cel-le-yin', 'Kul-lan-maya',
+  'gün-celle', 'Gün-celle', 'Gün-cel-leme', 'gün-cel-leme', 'gün-cel-le-yin', 'ge-rekli', 'Kul-lan-maya',
   'me-ma-kai', 'ap-li-kasi', 'Pem-ba-ruan', 'Per-ba-rui', 'se-ka-rang', 'ter-se-dia',
   // ru·uk
   'До-ступно', 'Об-но-вите', 'Об-но-вить', 'про-дол-жить', 'об-нов-ле-ние', 'при-ло-же-нием', 'поль-зо-ваться',
