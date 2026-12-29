@@ -21,7 +21,7 @@
 앱 안에서 바로 지울 수 있어요. 앱을 열 수 없으면 아래 값을 적어 위 메일로 요청해 주세요. 지워지는 정보와 보관 기간은 [개인정보 처리방침 1절](https://jongin-2.github.io/ihwa/privacy/ko/)과 같아요.
 
 - **주량체커** — 앱: 설정 › 계정 카드 › 연결 해제(바로 지워져요) / 메일: 연결한 로그인 이메일
-- **차곡** — 앱: My › 설정 › 계정 카드 › 연결 해제(바로 지워져요) / 메일: 연결한 로그인 이메일
+- **차곡** — 앱: 책장 오른쪽 위 사람 버튼 › 연결 해제(바로 지워져요) / 메일: 연결한 로그인 이메일
 - **알롱** — 앱: 설정 › 맨 아래 계정 삭제(14일 뒤 완전히 지워져요) / 메일: 알롱 번호와 로그인한 Apple·Google 계정. 게스트는 앱 안에서만 지울 수 있어요
 - **한배** — 앱: 나 › 프로필 › 맨 아래 계정 삭제(14일 뒤 완전히 지워지고, 그 안에 다시 로그인하면 취소돼요) / 메일: 닉네임#고유번호, 로그인 수단(Apple·Google), 계정을 만든 달
 - **응원석** — 계정이 없어요. 실시간 현황과 응원팀 소식 알림을 끄거나 앱을 지우면 서버의 기기 토큰은 더는 쓰이지 않아요
@@ -64,7 +64,7 @@ If you have a question or run into a problem while using the apps, please email 
 You can delete your account right in the app. If you can't open the app, email us at the address above with the details below. What gets deleted and how long it's kept are described in [Section 1 of the Privacy Policy](https://jongin-2.github.io/ihwa/privacy/en/).
 
 - **DrinkChecker** — In the app: Settings › account card › Disconnect (deleted right away) / By email: the sign-in email you connected with
-- **Chagok** — In the app: My › Settings › account card › Disconnect (deleted right away) / By email: the sign-in email you connected with
+- **Chagok** — In the app: person button at the top right of the shelf › Disconnect (deleted right away) / By email: the sign-in email you connected with
 - **Allong** — In the app: Settings › Delete Account at the bottom (fully deleted after 14 days) / By email: your Allong number and the Apple or Google account you signed in with. Guest accounts can only be deleted in the app
 - **SameBoat** — In the app: Me › Profile › Delete Account at the bottom (fully deleted after 14 days; signing in again within that time cancels it) / By email: your nickname#ID, how you signed in (Apple or Google), and the month you created the account
 - **CheerSeat** — There are no accounts. Turning off Live Activities and Team News Alerts, or deleting the app, means the device token on our server is no longer used

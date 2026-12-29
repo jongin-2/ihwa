@@ -21,9 +21,10 @@
 | 계정 식별자·이메일(Apple '이메일 가리기'면 대체 주소) | 계정 연결 | 연결 해제할 때까지 | <!-- 앱만 drinkchecker -->
 | 계정 식별자·이메일(Apple '이메일 가리기'면 대체 주소)·직접 정한 닉네임 | 계정 연결 | 연결 해제할 때까지 | <!-- 앱만 chagok -->
 | 주량체커 기록(술 종류·양·날짜·시각·한도)·연결한 기기의 무작위 번호 | 기록 백업·한 계정 한 기기 확인 | 연결 해제할 때까지 |
-| 차곡 기록(어느 취미에 무엇을 언제 기록했는지·사진으로 확인된 기록인지)·연결한 기기의 무작위 번호 | 기록 백업·한 계정 한 기기 확인 | 연결 해제할 때까지 |
+| 차곡 기록(어느 취미에 무엇을 언제 기록했는지·직접 적은 메모·사진으로 확인된 기록인지)·연결한 기기의 무작위 번호 | 기록 백업·한 계정 한 기기 확인 | 연결 해제할 때까지 |
+| 차곡 기록에 붙인 사진(기기에서 암호화한 축소본) | 기기를 바꿔도 기록 사진 보기 | 사진이나 기록을 지우거나 연결 해제할 때까지 |
 
-- 차곡의 사진은 서버에 올리지 않고 기기에만 남습니다.
+- 차곡은 연결 전에 기록한 사진도 보관합니다.
 - 한 계정은 한 기기에만 연결되며, 다른 기기에서 연결하면 앞 기기는 연결이 해제됩니다(서버와 그 기기의 기록은 남음).
 - '연결 해제'를 누르면 서버의 기록과 계정을 바로 지웁니다. 이 기기의 기록은 남습니다.
 
@@ -80,7 +81,7 @@
 | Google LLC — Play Integrity(같음) | 앱 확인(알롱 Android) | 미국 | <!-- 앱만 allong -->
 | Google LLC — Play Integrity·ML Kit(같음) | 앱 확인(한배 Android)·말풍선 번역(한배 Android) | 미국 | <!-- 앱만 sameboat -->
 | Google LLC — Play Integrity·ML Kit(같음) | 앱 확인(한배·알롱 Android)·말풍선 번역(한배 Android) | 미국 | <!-- 전체만 -->
-| Cloudflare, Inc.([privacyquestions@cloudflare.com](mailto:privacyquestions@cloudflare.com)) | 운영자 서버(응원석·한배·알롱) | 미국 회사, 데이터베이스는 아시아·태평양 지역 |
+| Cloudflare, Inc.([privacyquestions@cloudflare.com](mailto:privacyquestions@cloudflare.com)) | 운영자 서버(응원석·한배·알롱·차곡) | 미국 회사, 데이터베이스는 아시아·태평양 지역 |
 
 - **옮기는 정보·시기·방법**: 1절의 정보와 3절의 통계를, 앱을 쓸 때(계정 연결·기록 변경·토큰 등록·로그인 등) 인터넷으로 암호화해 보냅니다. <!-- 전체만 -->
 - **옮기는 정보·시기·방법**: 1절의 정보와 3절의 통계를, 앱을 쓸 때(계정 연결·기록 변경 등) 인터넷으로 암호화해 보냅니다. <!-- 앱만 drinkchecker,chagok,allong -->
@@ -116,10 +117,11 @@
 | Google 지도(Google Maps SDK) — 지도 | 알롱(Android) | 보고 있는 지도 범위와 현재 위치, 기기 정보 |
 | Apple 날씨(WeatherKit) — 탐험·홈·전투 화면의 날씨 | 알롱(iOS) | 약 1km 단위로 반올림한 위치 |
 | 노르웨이 기상청(MET Norway) — 탐험·홈·전투 화면의 날씨, 운영자 서버를 거쳐 조회 | 알롱(Android) | 약 1km 단위로 반올림한 위치(운영자 서버는 저장하지 않고 그대로 넘김, 기상청에는 운영자 서버의 접속 정보만 감) |
-| 운영자 서버(Cloudflare) — 점수·일정·순위, 노선·열차·말풍선·순위, 게임 저장·순위·주변 장소·날씨 중계 | 응원석·한배·알롱 | 접속 정보(알롱 Android는 지역 칸 번호(약 1~2km)·약 1km 단위 위치도, 저장하지 않음) | <!-- 전체만 -->
+| 운영자 서버(Cloudflare) — 점수·일정·순위, 노선·열차·말풍선·순위, 게임 저장·순위·주변 장소·날씨 중계·사진 보관 | 응원석·한배·알롱·차곡 | 접속 정보(알롱 Android는 지역 칸 번호(약 1~2km)·약 1km 단위 위치도, 저장하지 않음) | <!-- 전체만 -->
 | 운영자 서버(Cloudflare) — 점수·일정·순위 | 응원석 | 접속 정보 | <!-- 앱만 cheerseat -->
 | 운영자 서버(Cloudflare) — 노선·열차·말풍선·순위 | 한배 | 접속 정보 | <!-- 앱만 sameboat -->
 | 운영자 서버(Cloudflare) — 게임 저장·순위, 주변 장소 자료(Android), 날씨 중계(Android), Apple 로그인 되돌아오기(Android) | 알롱 | 접속 정보, 주변 장소 자료를 받을 때 그 지역 칸 번호(약 1~2km), 날씨는 약 1km 단위 위치(저장하지 않음) | <!-- 앱만 allong -->
+| 운영자 서버(Cloudflare) — 사진 보관 | 차곡 | 접속 정보 | <!-- 앱만 chagok -->
 | 언론사 웹사이트 — 뉴스 사진·원문 | 응원석 | 접속 정보 |
 | Apple 푸시 알림 서비스(APNs) — 잠금 화면·위젯 점수, 응원팀 소식 알림 | 응원석 | 1절의 토큰 |
 | Apple App Attest — 앱 변조 확인 | 차곡·응원석·알롱·한배 | 앱 확인 값 |
@@ -138,7 +140,7 @@
 |---|---|---|
 | 주량체커 | 알림 | 음주량이 한도를 넘을 때 알려 주기(기기 안에서 만듦) |
 | 차곡 | 카메라·사진 보관함 | 사진으로 기록 인식(꺼도 직접 입력 가능) |
-| 차곡 | 사진 보관함에 추가 | 통장 사본·리포트 이미지를 저장할 때만(사진을 읽지 않음) |
+| 차곡 | 사진 보관함에 추가 | 리포트 이미지를 저장할 때만(사진을 읽지 않음) |
 | 차곡 | 알림 | 기록하지 않은 날 저녁 한 번(기기 안에서 예약) |
 | 알롱 | 위치(사용하는 동안, '앱을 닫아도 함께 걷기'를 켜고 '항상 허용'하면 앱을 닫은 동안에도) | 걸음 세기와 근처 알림(앱을 닫은 동안에도), 근처 찾기, 탐험, 날씨, 전투 중 빠른 이동 확인(위치를 끄면 걸음은 앱을 켠 동안만 세고 나머지는 못 씀, '항상 허용'만 끄면 앱을 닫은 동안의 걸음과 근처 알림만 멈춤) |
 | 알롱 | 동작 및 피트니스(iPhone)·Health Connect 걸음 읽기(Android) | 걸음 세기(끄면 위치로 셈, 걸음 수만 읽고 쓰지 않음) |
@@ -165,8 +167,8 @@
 ### 6. 파기 절차와 방법
 
 1절의 보관 기간이 끝나거나 삭제를 요청하면 서버에서 되살릴 수 없는 방법으로 지웁니다. 다만 운영자 서버(Cloudflare)의 장애 복구용 기록에는 지운 정보가 최대 30일 남았다가 자동으로 사라지며, 이 기록은 장애 복구에만 씁니다. 법령에 따라 따로 보관하는 정보는 없습니다. <!-- 전체만 -->
-1절의 보관 기간이 끝나거나 삭제를 요청하면 서버에서 되살릴 수 없는 방법으로 지웁니다. 다만 운영자 서버(Cloudflare)의 장애 복구용 기록에는 지운 정보가 최대 30일 남았다가 자동으로 사라지며, 이 기록은 장애 복구에만 씁니다. 법령에 따라 따로 보관하는 정보는 없습니다. <!-- 앱만 cheerseat,sameboat,allong -->
-1절의 보관 기간이 끝나거나 삭제를 요청하면 서버에서 되살릴 수 없는 방법으로 지웁니다. 법령에 따라 따로 보관하는 정보는 없습니다. <!-- 앱만 drinkchecker,chagok -->
+1절의 보관 기간이 끝나거나 삭제를 요청하면 서버에서 되살릴 수 없는 방법으로 지웁니다. 다만 운영자 서버(Cloudflare)의 장애 복구용 기록에는 지운 정보가 최대 30일 남았다가 자동으로 사라지며, 이 기록은 장애 복구에만 씁니다. 법령에 따라 따로 보관하는 정보는 없습니다. <!-- 앱만 cheerseat,sameboat,allong,chagok -->
+1절의 보관 기간이 끝나거나 삭제를 요청하면 서버에서 되살릴 수 없는 방법으로 지웁니다. 법령에 따라 따로 보관하는 정보는 없습니다. <!-- 앱만 drinkchecker -->
 
 ### 7. 안전성 확보 조치
 
@@ -213,7 +215,7 @@ ihwa.app은 GitHub Pages(GitHub, Inc., 미국)에서 제공되며, 방문 통계
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-최종 수정일: 2026-12-25
+최종 수정일: 2026-12-29
 
 ---
 
@@ -236,9 +238,10 @@ Apart from what the tables below list, what you enter in an app is stored on you
 | Account identifier and email (a relay address if you use Apple's Hide My Email) | Account connection | You disconnect | <!-- 앱만 drinkchecker -->
 | Account identifier, email (a relay address if you use Apple's Hide My Email) and a nickname you set | Account connection | You disconnect | <!-- 앱만 chagok -->
 | DrinkChecker records (drink type, amount, date and time, limit), and a random number for the connected device | Record backup; one account on one device | You disconnect |
-| Chagok records (which hobby, what and when, whether a record was confirmed by a photo), and a random number for the connected device | Record backup; one account on one device | You disconnect |
+| Chagok records (which hobby, what and when, notes you write, whether a record was confirmed by a photo), and a random number for the connected device | Record backup; one account on one device | You disconnect |
+| Photos attached to Chagok records (reduced copies encrypted on your device) | Viewing record photos after you change devices | You delete the photo or record, or disconnect |
 
-- Chagok photos are never uploaded; they stay on your device.
+- Chagok also stores photos recorded before you connected.
 - An account can be connected to one device at a time; connecting it on another device disconnects the earlier one (the server copy and that device's records stay).
 - Tapping Disconnect deletes your records and account from the server right away. The records on this device stay.
 
@@ -295,7 +298,7 @@ We do not provide your information to others. We entrust server operation and st
 | Google LLC — Play Integrity (same) | App integrity checks (Allong on Android) | United States | <!-- 앱만 allong -->
 | Google LLC — Play Integrity and ML Kit (same) | App integrity checks (SameBoat on Android) and bubble translation (SameBoat on Android) | United States | <!-- 앱만 sameboat -->
 | Google LLC — Play Integrity and ML Kit (same) | App integrity checks (SameBoat and Allong on Android) and bubble translation (SameBoat on Android) | United States | <!-- 전체만 -->
-| Cloudflare, Inc. ([privacyquestions@cloudflare.com](mailto:privacyquestions@cloudflare.com)) | Operator's server (CheerSeat, SameBoat, Allong) | US company; database in the Asia-Pacific region |
+| Cloudflare, Inc. ([privacyquestions@cloudflare.com](mailto:privacyquestions@cloudflare.com)) | Operator's server (CheerSeat, SameBoat, Allong, Chagok) | US company; database in the Asia-Pacific region |
 
 - **What, when and how**: the information in section 1 and the statistics in section 3 are sent encrypted over the internet when you use the app (connecting an account, changing records, registering tokens, signing in and so on). <!-- 전체만 -->
 - **What, when and how**: the information in section 1 and the statistics in section 3 are sent encrypted over the internet when you use the app (connecting an account, changing records and so on). <!-- 앱만 drinkchecker,chagok,allong -->
@@ -331,10 +334,11 @@ When an app makes a request to the external services below, connection details s
 | Google Maps (Google Maps SDK) — map | Allong (Android) | The map area you are viewing, your current location and device information |
 | Apple Weather (WeatherKit) — weather on the Explore, Home and battle screens | Allong (iOS) | Location rounded to about 1 km |
 | Norwegian Meteorological Institute (MET Norway) — weather on the Explore, Home and battle screens, looked up through the operator's server | Allong (Android) | Location rounded to about 1 km (the operator's server passes it on without storing it; MET Norway sees only the operator's server, not your connection details) |
-| Operator's server (Cloudflare) — scores, schedules and standings; lines, trains, bubbles and rankings; game saves and rankings, nearby places and weather relay | CheerSeat, SameBoat, Allong | Connection details (for Allong on Android, also a map-area cell number (about 1–2 km across) and location rounded to about 1 km, not stored) | <!-- 전체만 -->
+| Operator's server (Cloudflare) — scores, schedules and standings; lines, trains, bubbles and rankings; game saves and rankings, nearby places, weather relay and photo storage | CheerSeat, SameBoat, Allong, Chagok | Connection details (for Allong on Android, also a map-area cell number (about 1–2 km across) and location rounded to about 1 km, not stored) | <!-- 전체만 -->
 | Operator's server (Cloudflare) — scores, schedules and standings | CheerSeat | Connection details | <!-- 앱만 cheerseat -->
 | Operator's server (Cloudflare) — lines, trains, bubbles and rankings | SameBoat | Connection details | <!-- 앱만 sameboat -->
 | Operator's server (Cloudflare) — game saves and rankings; nearby-place data, weather relay and the Sign in with Apple return page (Android) | Allong | Connection details; the map-area cell number (about 1–2 km across) when nearby-place data is downloaded; location rounded to about 1 km for weather (not stored) | <!-- 앱만 allong -->
+| Operator's server (Cloudflare) — photo storage | Chagok | Connection details | <!-- 앱만 chagok -->
 | News publishers' websites — news photos and articles | CheerSeat | Connection details |
 | Apple Push Notification service (APNs) — Lock Screen and widget scores, Team News Alerts | CheerSeat | The tokens in section 1 |
 | Apple App Attest — app integrity check | Chagok, CheerSeat, Allong, SameBoat | Integrity check data |
@@ -353,7 +357,7 @@ You can turn any permission off anytime in your device settings, and the app's c
 |---|---|---|
 | DrinkChecker | Notifications | Alerting you when you go over your limit (created on the device) |
 | Chagok | Camera and photo library | Recognizing records from photos (you can still enter them by hand) |
-| Chagok | Add to Photos | Only when you save a passbook copy or report image (the app never reads your photos) |
+| Chagok | Add to Photos | Only when you save a report image (the app never reads your photos) |
 | Chagok | Notifications | One reminder in the evening on days you haven't logged (scheduled on the device) |
 | Allong | Location (while using; also while the app is closed if you turn on 'Walk Together When Closed' and allow location always) | Counting steps and nearby alerts (also while the app is closed), finding things nearby, exploring, weather, and checking for fast movement during battles (without location, steps are counted only while the app is open and the rest is unavailable; without 'always', only steps and nearby alerts while the app is closed stop) |
 | Allong | Motion & Fitness (iPhone), Health Connect step reading (Android) | Counting steps (if off, location is used instead; steps are only read, never written) |
@@ -380,8 +384,8 @@ You can ask at any time to see, correct, delete or stop the processing of your p
 ### 6. Deletion procedure and method
 
 When the retention period in section 1 ends or you request deletion, we delete the data from the server in a way that cannot be restored. However, deleted data can remain in the disaster-recovery history of the operator's server (Cloudflare) for up to 30 days before it disappears automatically, and that history is used only to recover from outages. We keep no information under other legal retention requirements. <!-- 전체만 -->
-When the retention period in section 1 ends or you request deletion, we delete the data from the server in a way that cannot be restored. However, deleted data can remain in the disaster-recovery history of the operator's server (Cloudflare) for up to 30 days before it disappears automatically, and that history is used only to recover from outages. We keep no information under other legal retention requirements. <!-- 앱만 cheerseat,sameboat,allong -->
-When the retention period in section 1 ends or you request deletion, we delete the data from the server in a way that cannot be restored. We keep no information under other legal retention requirements. <!-- 앱만 drinkchecker,chagok -->
+When the retention period in section 1 ends or you request deletion, we delete the data from the server in a way that cannot be restored. However, deleted data can remain in the disaster-recovery history of the operator's server (Cloudflare) for up to 30 days before it disappears automatically, and that history is used only to recover from outages. We keep no information under other legal retention requirements. <!-- 앱만 cheerseat,sameboat,allong,chagok -->
+When the retention period in section 1 ends or you request deletion, we delete the data from the server in a way that cannot be restored. We keep no information under other legal retention requirements. <!-- 앱만 drinkchecker -->
 
 ### 7. Security measures
 
@@ -428,4 +432,4 @@ Any change to this policy is published on this page right away, except that chan
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-Last updated: 2026-12-25
+Last updated: 2026-12-29

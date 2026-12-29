@@ -12,7 +12,7 @@
 앱은 사용자가 스스로 설정·기록한 정보를 관리할 수 있도록 돕는 무료 개인용 앱입니다. {{운영_문장}}
 
 - **주량체커**: 개인 음주량을 기록해 사용자가 정한 한도와 비교해 보여 주고 홈 화면 위젯으로 빠르게 기록할 수 있게 돕습니다.
-- **차곡**: 독서·음악·술·운동·영화 등 취미를 기록하면 차곡(CGK)이 쌓이는 취미 기록 앱입니다.
+- **차곡**: 독서·음악·술·운동·영화 등 취미 기록을 3D 책장에 꽂아 두고 꺼내 보는 앱입니다.
 - **응원석**: 사용자가 고른 응원팀의 KBO(한국 프로야구) 경기 점수·일정·순위를 앱, 홈 화면 위젯, 잠금 화면 실시간 현황으로 보여 줍니다.
 - **알롱**: 걸음과 위치로 지도를 탐험하며 단짝 알롱을 키우고, 꾸미기와 도감 기록을 모으는 게임 앱입니다.
 - **한배**: 같은 지하철 노선을 탄 사람들이 익명 말풍선으로 이야기하고, 출퇴근 시간에 노선끼리 미니 게임 대항전을 하는 앱입니다.
@@ -97,7 +97,7 @@
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-최종 수정일: 2026-12-25
+최종 수정일: 2026-12-29
 
 ---
 
@@ -111,7 +111,7 @@
 The app is a free, personal-use app that helps you manage information you set and record yourself. {{OPERATED_SENTENCE}}
 
 - **DrinkChecker**: logs your drinks against a limit you set and lets you log quickly from a Home Screen widget.
-- **Chagok**: a hobby log — record reading, music, drinks, exercise, films and more, and your CGK adds up.
+- **Chagok**: an app for keeping your hobby records — reading, music, drinks, exercise, films and more — on a 3D bookshelf and taking them out to look back on.
 - **CheerSeat**: shows the KBO (Korean professional baseball) scores, schedule and standings for the team you choose, in the app, in a Home Screen widget and as a Live Activity on your Lock Screen.
 - **Allong**: a game where you explore the map with your steps and location, raise your buddy Allong, and collect outfits and collection-book records.
 - **SameBoat**: lets people on the same subway line talk in anonymous speech bubbles and compete line against line in mini-game matches at rush hour.
@@ -196,4 +196,4 @@ These terms are governed by the laws of the Republic of Korea. If a dispute aris
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-Last updated: 2026-12-25
+Last updated: 2026-12-29

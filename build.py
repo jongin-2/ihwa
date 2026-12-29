@@ -214,8 +214,8 @@ def for_app(md, app):
                 keep = [l for l in lines[2:] if not names_in(l.strip('|').split('|')[col]) or app in names_in(l.strip('|').split('|')[col])]
                 if not keep: continue
                 lines = lines[:2] + [own_list(l, app) for l in keep]
-            else:  # 앱 칸이 없는 묶음 표: 첫 칸이 다른 앱 이름으로 시작하는 줄('차곡 기록(…)')만 뺀다
-                lines = lines[:2] + [l for l in lines[2:] if not ((n := names_in(l.strip('|').split('|')[0].strip().split('(')[0].split(' ')[0])) and app not in n)]
+            else:  # 앱 칸이 없는 묶음 표: 첫 칸(괄호 앞)에 다른 앱 이름만 있는 줄('차곡 기록(…)', 'Photos attached to Chagok records (…)')을 뺀다
+                lines = lines[:2] + [l for l in lines[2:] if not ((n := names_in(l.strip('|').split('|')[0].strip().split('(')[0])) and app not in n)]
             out.append('\n'.join(lines)); continue
         if all(re.match(r' {0,2}- ', l) for l in lines):
             keep, drop = [], False
