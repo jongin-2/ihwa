@@ -147,7 +147,7 @@
 | 알롱 | 알림 | 알림 보내기 |
 | 알롱 | 사진 보관함에 추가(iPhone) | 방 사진을 '이미지 저장'할 때만(사진을 읽지 않음) |
 | 응원석 | 알림 | '응원팀 소식 알림'을 켤 때만(처음 응원팀을 고를 때 허용하면 켜져 있으며 '내 자리'에서 끌 수 있음) 응원팀 계약·이적 확정 소식 보내기 |
-| 한배 | 위치(사용하는 동안, iPhone에서 '대항전 알림'을 켜고 '항상 허용'하면 앱을 쓰지 않을 때도) | 고른 노선에 탔는지 확인·근처 노선 추천·판 시간에 역 근처에 오면 알림(꺼도 노선에 들어갈 수 있음) |
+| 한배 | 위치(사용하는 동안, iPhone에서 '대항전 알림'을 켜고 '항상 허용'하면 앱을 쓰지 않을 때도) | 고른 노선에 탔는지 확인·근처 노선 추천·내 위치와 가까운 역 표시·판 시간에 역 근처에 오면 알림(꺼도 노선에 들어갈 수 있음) |
 | 한배 | 알림 | 설정에서 '대항전 알림'을 켤 때만(기기 안에서 만들어 보냄) |
 
 위치는 기기 안에서 쓰고 저장해 두지 않습니다(알롱 걸음은 하루·주간 합계만 게임 데이터와 순위에 저장). 위치가 기기 밖으로 나가는 것은 3절의 지도·날씨·주변 장소 조회뿐이고, 알롱 Android에서 날씨와 주변 장소를 운영자 서버로 조회할 때는 약 1km 단위로 반올림한 위치와 지역 칸 번호만 보내며 서버에 저장하지 않습니다. <!-- 전체만 -->
@@ -215,7 +215,7 @@ ihwa.app은 GitHub Pages(GitHub, Inc., 미국)에서 제공되며, 방문 통계
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-최종 수정일: 2026-12-29
+최종 수정일: 2026-12-31
 
 ---
 
@@ -364,7 +364,7 @@ You can turn any permission off anytime in your device settings, and the app's c
 | Allong | Notifications | Sending alerts |
 | Allong | Add to Photos (iPhone) | Only when you save a room photo with Save Image (the app never reads your photos) |
 | CheerSeat | Notifications | Sending confirmed signings and transfers for your team, only when you turn on Team News Alerts (on if you allowed it when first picking your team; you can turn it off in My Seat) |
-| SameBoat | Location (while using; on iPhone, also in the background if you turn on Line Battle alerts and choose Always) | Checking you're on the line you picked, suggesting nearby lines, and alerting you near a station during a round (you can still enter a line without it) |
+| SameBoat | Location (while using; on iPhone, also in the background if you turn on Line Battle alerts and choose Always) | Checking you're on the line you picked, suggesting nearby lines, showing your location and the nearest station, and alerting you near a station during a round (you can still enter a line without it) |
 | SameBoat | Notifications | Only when you turn on Line Battle alerts in Settings (created on the device) |
 
 Location is used on your device and never stored (for Allong, only daily and weekly step totals are stored in game data and rankings). Location leaves your device only for the map, weather and nearby-place lookups in section 3; when Allong on Android looks up weather and nearby places through the operator's server, it sends only a location rounded to about 1 km and a map-area cell number (about 1–2 km across), which the server does not store. <!-- 전체만 -->
@@ -432,4 +432,4 @@ Any change to this policy is published on this page right away, except that chan
 
 📧 [ihwa.support@gmail.com](mailto:ihwa.support@gmail.com)
 
-Last updated: 2026-12-29
+Last updated: 2026-12-31
