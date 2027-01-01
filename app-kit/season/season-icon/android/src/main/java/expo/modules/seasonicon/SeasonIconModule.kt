@@ -5,9 +5,11 @@ package expo.modules.seasonicon
 
 import android.app.ActivityManager
 import android.app.KeyguardManager
+import android.app.LocaleManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import android.content.res.Resources
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -32,6 +34,14 @@ class SeasonIconModule : Module() {
     Name("SeasonIcon")
 
     Function("set") { name: String -> want = name }
+
+    // 기기 언어 목록(앱별 언어를 빼고) — 앱 언어만 영어(영국)로 바꾼 기기도 지역은 대한민국이다
+    Function("systemLocales") {
+      val ctx = appContext.reactContext
+      val list = if (Build.VERSION.SDK_INT >= 33 && ctx != null) ctx.getSystemService(LocaleManager::class.java).systemLocales.toLanguageTags()
+      else if (Build.VERSION.SDK_INT >= 24) Resources.getSystem().configuration.locales.toLanguageTags() else ""
+      list.split(",").filter { it.isNotEmpty() }
+    }
 
     OnActivityEntersForeground {
       front = true
