@@ -4,6 +4,7 @@ let bad = 0;
 for (const [tags, want] of [
   [['en_GB@rg=krzzzz'], 'KR'],
   [['zh-Hant_HK@calendar=gregorian;rg=krzzzz'], 'KR'], [['en_GB@rg=uszzzz;calendar=buddhist'], 'US'],
+  [['en_GB_#u-rg-krzzzz'], 'KR'], [['zh_TW_#Hant_u-rg-krzzzz'], 'KR'], [['zh_TW_#Hant'], 'TW'], [['th_TH_TH_#u-nu-thai'], 'TH'],
   [['en-GB-u-rg-krzzzz'], 'KR'], [['en-GB-u-ca-buddhist-rg-krzzzz'], 'KR'],
   [['ko_KR'], 'KR'], [['en_KR'], 'KR'], [['en-US'], 'US'], [['zh-Hant-TW'], 'TW'], [['zh-Hans-CN@calendar=chinese'], 'CN'], [['en_GB'], 'GB'],
   [['en'], null], [['zh-Hant'], null], [[], null], [['en', 'ko-KR'], 'KR'],
